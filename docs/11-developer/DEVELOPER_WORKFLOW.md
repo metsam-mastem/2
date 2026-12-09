@@ -22,9 +22,14 @@ From repository root:
     ldu init --name "My Workshop"
     ldu entity create --name "Volt" --capability text.transform
     ldu entity list
+    ldu entity sign <entity-id>
+    ldu entity verify <entity-id>
+    ldu audit list
+    ldu audit sign
+    ldu audit verify
     pytest prototype/python/tests -q
 
-The Python Seed prototype is local-only. It creates an encrypted owner key and validated entity descriptor; it does not yet create signed manifests or network peers.
+The Python Seed prototype is local-only. It creates an encrypted owner key, schema-valid entity descriptors, detached signatures and a hash-chained audit log. It does not yet create network peers or execute tasks.
 
 ## Contributor path
 1. Read root README and master dossier.
@@ -38,24 +43,16 @@ The Python Seed prototype is local-only. It creates an encrypted owner key and v
 9. Resolve review comments; merge only after checks.
 10. Update status and changelog.
 
-## Issue contract
-Problem; observable outcome; scope and exclusions; Given/When/Then acceptance; contracts touched; security/privacy boundary; resource envelope; evidence commands.
-
-## PR contract
-Purpose and linked issue; ADR impact; schema/API/event changes; tests actually executed; security/privacy impact; migration notes; rollback plan.
-
 ## Definition of Done
-A change is not done because it compiles on one machine. Acceptance, tests, docs, provenance, compatibility, security impact and rollback must be addressed. Never claim a green check unless the workflow actually ran.
+Acceptance, tests, docs, provenance, compatibility, security impact and rollback must be addressed. Never claim a green check unless the workflow actually ran.
 
 ## Developer productivity backlog
-- ldu doctor: runtime versions, ports, storage, adapters and network permissions.
-- ldu init: local owner identity and first entity.
-- ldu realm create/join/list/leave: room lifecycle.
-- ldu entity inspect/export/import: portable entity lifecycle.
-- ldu task run/status/cancel: bounded task operation.
-- ldu dev validate: schema and fixture validation.
-- ldu dev explain: explain which contract, capability and policy allowed/denied an action.
-- ldu dev trace: correlate task, peer, capability and audit events.
-- ldu pack: reproducible signed entity/skill bundles.
+- ldu doctor/init: environment and workspace bootstrap.
+- ldu entity create/list/show/export/import/sign/verify: local entity lifecycle.
+- ldu audit list/sign/verify: local provenance and tamper detection.
+- ldu realm create/join/list/leave: future realm lifecycle.
+- ldu task run/status/cancel: future bounded task operation.
+- ldu dev validate/explain/trace: future contract and policy diagnostics.
+- ldu pack: future reproducible signed entity/skill bundles.
 
-Only doctor, init and local entity create/list/show/export/import exist in the prototype. Other commands are requirements, not existing executables.
+Only the first three command groups exist in the Python reference prototype. Realm, task and advanced dev commands are requirements, not existing executables.
