@@ -29,13 +29,13 @@ Exported bundles contain only a public entity descriptor and a SHA-256 integrity
 ## Commands implemented
 - doctor
 - init
-- entity create/list/show/export/import/sign/verify
+- entity create/list/show/export/import/sign/verify\n- audit list/verify/sign
 
-## Not implemented
+## Audit and provenance\nEntity create/import/export/sign operations append local JSONL events. The audit chain uses sequence numbers and previous-event hashes; ldu audit sign signs a checkpoint of the current chain head, and ldu audit verify checks both the chain and any owner-signed checkpoint. An older valid checkpoint may cover only a prefix after later events are appended.\n\n## Not implemented
 Peer identity/handshake, realm host/join, LAN discovery, authorization enforcement, task execution, sync, model inference, device adapters and hardware control.
 
 ## CI workflow
 GitHub Actions runs Python unit tests, contract validation and a CLI smoke test on pull requests.
 
 ## Prototype status
-The CLI exercises local entity persistence, owner-key custody and detached signature verification while production runtime language selection remains open. No production-readiness claim is made.
+The CLI exercises local entity persistence, owner-key custody, detached manifest signatures and a signed local audit chain while production runtime language selection remains open. No production-readiness claim is made.
