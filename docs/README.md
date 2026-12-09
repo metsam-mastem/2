@@ -17,6 +17,7 @@
 - [Contract test strategy](06-delivery/CONTRACT_TEST_STRATEGY.md)
 - [Signature test strategy](06-delivery/SIGNATURE_TEST_STRATEGY.md)
 - [Audit test strategy](06-delivery/AUDIT_TEST_STRATEGY.md)
+- [LAN spike acceptance](06-delivery/LAN_SPIKE_ACCEPTANCE.md)
 
 ## Developer and delivery
 - [Developer workflow](11-developer/DEVELOPER_WORKFLOW.md)
@@ -31,9 +32,8 @@ Eleven JSON Schema contracts and eleven reference fixtures live in schemas/v0.1 
 
 ## Governance and research
 - [Technical findings](08-research/TECHNICAL_FINDINGS_2026-12.md)
+- [Network stack spike](08-research/NETWORK_STACK_SPIKE_2026-12.md)
 - [Repository integration](08-research/REPOSITORY_INTEGRATION.md)
 - [Architecture decision records](09-decisions/README.md)
 - [Image and asset register](10-reference/IMAGE_AND_ASSET_REGISTER.md)
 - [Conversation origin archive](../archive/CHAT-ORIGIN.md)
-
-**Status:** local identity, detached manifest signatures and signed audit checkpoints are implemented and CI-tested in the reference prototype. Peer runtime, LAN discovery, firmware and physical hardware remain NOT RUN.
