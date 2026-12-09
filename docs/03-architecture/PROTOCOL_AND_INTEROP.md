@@ -10,7 +10,7 @@ Every cross-component boundary has a versioned machine-readable schema, compatib
 - Task Envelope — schemas/v0.1/task-envelope.schema.json
 - Task Result — schemas/v0.1/task-result.schema.json
 
-Peer Handshake, Device Descriptor, Evolution Record, authorization grants and audit events remain specified concepts but are not yet published machine-readable schemas. Do not treat them as implemented.
+Peer Handshake remains a specified concept without a published machine-readable schema. Device Descriptor, Authorization Grant, Audit Event and Evolution Record now have schemas as well. These are contract artifacts, not proof that the corresponding runtime services are implemented.
 
 ## Compatibility
 Use semantic versions. Schema IDs and spec identifiers are immutable after publication. Additive optional fields may be added compatibly; unknown required features are rejected; breaking semantic changes require a major contract version and migration notes. Security-sensitive v0.1 objects reject unknown fields except within an explicitly bounded extensions object.
