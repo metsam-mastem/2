@@ -12,6 +12,7 @@
 - [System architecture](03-architecture/SYSTEM_ARCHITECTURE.md)
 - [Protocol profile v0.1](03-architecture/PROTOCOL_PROFILE_V0.1.md)
 - [Entity specification](02-domain/ENTITY_SPEC.md)
+- [Entity DNA package specification](02-domain/ENTITY_DNA_PACKAGE_SPEC.md)
 - [Trust and identity](05-security/TRUST_AND_IDENTITY.md)
 - [Audit and provenance](05-security/AUDIT_AND_PROVENANCE.md)
 - [Contract test strategy](06-delivery/CONTRACT_TEST_STRATEGY.md)

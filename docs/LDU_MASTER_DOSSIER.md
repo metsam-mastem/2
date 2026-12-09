@@ -215,15 +215,24 @@ The target repository was empty before project initialization. Related repositor
 
 The conversation mentioned NIBIA Fabric, NVIDIA Personal AI Router, PHOS, libp2p, LocalCrew, and llama.cpp RPC. They are leads, not approved dependencies. Verify source, license, maintenance, security, supported platforms, and actual behavior before adoption. Distributed task collaboration is not the same as pooling devices to run one model via tensor parallelism; prove these as separate capabilities.
 
-## 18. Deliverables and current truth
+## 18. Delivered capabilities and implementation truth
 
-### Delivered in this repository
-Project charter, manifesto, product vision, PRD, commercial hypotheses, entity spec, glossary, architecture, Local Realm, protocol baseline, hardware platform, device SDK, security model, MVP slice, E2E lifecycle, delivery/acceptance, roadmap, PM plan, risk register, metrics, repository integration map, research register, ADRs, conversation-origin archive, and four original SVG diagrams.
+### Delivered and present in the repository
+- Project charter, product and architecture documentation, roadmap, risk register, ADRs and original SVG diagrams.
+- Eleven JSON Schema contracts and eleven reference fixtures, validated by the Node/Ajv contract workflow.
+- Python Seed CLI with local workspace initialization, encrypted-at-rest Ed25519 owner key, entity create/list/show/export/import.
+- Detached Ed25519 manifest sign/verify with workspace-owner binding.
+- JSONL audit events with sequence numbers, previous-event hashes and per-event hashes; owner-signed audit checkpoints and verification.
+- Contract validation, Python tests and CLI smoke-test workflows.
 
-### Not yet delivered
-Executable runtime, schema validators, CLI, web/mobile client, LAN discovery implementation, peer authentication implementation, task executor, firmware, PCB, production hardware, global federation, commercial release, physical-device acceptance, independent penetration test.
+### Not yet implemented or physically verified
+- Rust native node, persistent network peer identity, mDNS discovery and authenticated peer sessions.
+- Realm host/join/admission enforcement and cross-peer task execution.
+- Cross-device trust store, key rotation/recovery and signed portable entity packages.
+- Device simulator, firmware, PCB, hardware bench test and independent security review.
+- Browser/mobile client, production runtime, global federation and commercial release.
 
-**Implementation and verification status: NOT RUN.** This dossier documents the design; it does not claim the product is built.
+**Evidence rule:** CI PASS verifies the checks executed by the workflows; it does not prove LAN, mobile, hardware or production behavior. Network and hardware acceptance remain NOT RUN.
 
 ## 19. Complete documentation package
 See [documentation index](README.md) and [project home](00-project/PROJECT_HOME.md). The [conversation archive](../archive/CHAT-ORIGIN.md) preserves the user's prompts verbatim and the assistant's substantive design decisions as a normalized reconstruction. The exact rendered image-search thumbnails from the earlier chat were not available as transferable source files; the SVGs in this repository are original diagrams.
@@ -291,3 +300,12 @@ The audit log is local and avoids private memory, prompts and credentials. A has
 A source-backed spike now recommends a Rust native node as the leading prototype candidate, while retaining Python Seed for local identity/product contracts and browser UI as a local client. Initial transport profile: Tokio, TCP, Noise, Yamux, mDNS, Identify, Ping and Request-Response. QUIC is an optional benchmark. The Rust version must be a released pinned crate with Cargo.lock; do not use master versions without release validation.
 
 Browser transport constraints, mobile local-network permissions, and global NAT traversal are treated as separate problems. The first network deliverable is a headless two-computer LAN node with persistent peer identity, authenticated encrypted connection, mDNS discovery and bounded resource controls. Realm admission and task execution follow only after the transport spike passes.
+
+
+## K. Authoritative status and next build boundary (2026-12-10)
+
+This section supersedes older status sentences in the historical addenda above. The repository currently has eleven schema/fixture pairs and a working local-only Python Seed reference prototype with local signing and audit checkpoints. The native LAN node is still a planned spike: no Rust runtime, mDNS discovery, authenticated peer handshake, Realm admission or cross-peer task execution is present yet. No physical hardware or firmware has been tested.
+
+The next implementation target is intentionally narrow: a reproducible headless native node with persistent peer identity, LAN-only binding, discovery, authenticated encrypted peer session, bounded resources, and clean reconnect behavior. Only after that transport slice passes on two physical computers should task execution and Realm admission be layered on.
+
+The product's portable packaging concept is specified separately in [Entity DNA Package Specification](02-domain/ENTITY_DNA_PACKAGE_SPEC.md). That specification is a proposed package contract, not an implemented feature or a new v0.1 schema.

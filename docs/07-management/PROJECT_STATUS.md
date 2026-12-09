@@ -1,6 +1,6 @@
-# Project Status — Local Identity, Signatures, Audit & Network Research
+# Project Status — Verified Local Seed; Native LAN Node Not Yet Built
 
-**Date:** 2026-12-09  
+**Date:** 2026-12-10  
 **Phase:** 2 complete; Phase 3 network spike prepared  
 **Repository:** metsam-mastem/2
 
@@ -38,3 +38,29 @@
 
 ## Evidence
 Contract, Python and CLI workflows: PASS. Network and hardware behavior: NOT RUN.
+
+
+## Authoritative scope clarification — 2026-12-10
+
+The current phase is **local Seed prototype complete; native LAN transport implementation not started**. The following distinctions are mandatory in status reports:
+
+| Capability | Status | Evidence boundary |
+|---|---|---|
+| Eleven schemas and fixtures | PASS | Contract CI |
+| Python local workspace and entity lifecycle | PASS | Python tests and CLI smoke test |
+| Local Ed25519 manifest sign/verify | PASS | Prototype tests; exact-file-byte local profile |
+| Local hash-chain audit and signed checkpoint | PASS | Prototype tests; local trust boundary |
+| Rust native node | NOT RUN | No Cargo project/runtime in repository |
+| mDNS peer discovery | NOT RUN | Research and acceptance spec only |
+| Authenticated encrypted LAN session | NOT RUN | No two-peer implementation/test |
+| Realm admission and cross-peer tasks | NOT RUN | Not implemented |
+| Simulator, firmware, PCB and physical hardware | NOT RUN | No bench evidence |
+| Independent security review | NOT RUN | Not commissioned/performed |
+
+The Python Seed is not the network runtime. A successful CI run is not evidence of physical LAN connectivity. A signed local manifest is not a cross-device trust system; a local audit checkpoint is not an external immutable timestamp.
+
+## Next measurable exit gate
+
+Deliver a headless native node that (1) creates and persists a peer identity, (2) binds only to an explicitly selected LAN interface, (3) discovers peers on a supported subnet with manual-address fallback, (4) authenticates and encrypts the session, (5) enforces connection/stream/queue/payload/time limits, and (6) reports clean disconnect/reconnect. Validate on two physical computers before declaring LAN transport PASS.
+
+Entity DNA packaging is currently a design specification only; it must not be reported as shipped or interoperable until a package schema, signer/verifier, compatibility checks and round-trip tests exist.

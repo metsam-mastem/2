@@ -43,3 +43,22 @@
 
 ## Explicit non-goals before LAN MVP
 Custom silicon, arbitrary remote code execution, public relay, marketplace payments, autonomous self-modification, and cross-node tensor-parallel inference.
+
+
+## P0.5 — Portable Entity DNA package (design approved for prototyping; not implemented)
+- [ ] Define a versioned package manifest separate from the live Entity Manifest.
+- [ ] Define deterministic package layout, component lockfile and content digests.
+- [ ] Define signature envelope and trust/verification policy for package publishers.
+- [ ] Define export profiles: public identity, selected skills/models/bodies, and explicitly opted-in encrypted memory.
+- [ ] Define compatibility checks for runtime, OS/architecture, device firmware and capability versions.
+- [ ] Define safe install staging, permission diff, migration preview and rollback.
+- [ ] Add package fixtures, tamper tests, missing-dependency tests and round-trip import/export tests.
+- [ ] Ensure package import never executes arbitrary code or silently imports private memory.
+
+## P1 — LAN node implementation gate
+- [ ] Create a reproducible Rust workspace with pinned released dependencies and Cargo.lock.
+- [ ] Persist peer identity independently from entity and owner identity.
+- [ ] Implement LAN-only listener configuration and mDNS discovery.
+- [ ] Implement authenticated encrypted session and explicit unknown-peer handling.
+- [ ] Add bounded resource settings and adversarial size/stream/queue tests.
+- [ ] Pass two-physical-computer discovery, handshake and reconnect acceptance before Realm/task work.
