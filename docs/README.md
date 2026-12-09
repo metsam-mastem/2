@@ -27,7 +27,7 @@
 - [Python Seed prototype](../prototype/python/README.md)
 
 ## Machine-readable artifacts
-Eleven JSON Schema contracts live in schemas/v0.1; eleven reference fixtures live in examples/v0.1. Run npm install and npm run validate:contracts. GitHub Actions runs contract checks on pull requests and pushes to main.
+Eleven JSON Schema contracts and eleven reference fixtures live in schemas/v0.1 and examples/v0.1. Run npm install and npm run validate:contracts. GitHub Actions runs contract checks on pull requests and pushes to main.
 
 ## Governance and research
 - [Technical findings](08-research/TECHNICAL_FINDINGS_2026-12.md)
@@ -36,4 +36,4 @@ Eleven JSON Schema contracts live in schemas/v0.1; eleven reference fixtures liv
 - [Image and asset register](10-reference/IMAGE_AND_ASSET_REGISTER.md)
 - [Conversation origin archive](../archive/CHAT-ORIGIN.md)
 
-**Status:** local prototype has entity signatures and a hash-chained audit log with signed checkpoints in development. Peer runtime, LAN discovery, firmware and physical hardware remain NOT RUN.
+**Status:** local identity, detached manifest signatures and signed audit checkpoints are implemented and CI-tested in the reference prototype. Peer runtime, LAN discovery, firmware and physical hardware remain NOT RUN.
