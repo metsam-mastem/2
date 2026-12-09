@@ -5,22 +5,24 @@
 - [x] Local entity create/list/inspect/export/import prototype with stable entity ID.
 - [x] Encrypted local Ed25519 owner key.
 - [x] Detached Ed25519 manifest sign/verify prototype.
-- [x] Append-only local audit chain and signed checkpoints (current PR; pending CI).
+- [x] Append-only local audit chain and signed checkpoints.
 - [ ] Cross-device public-key trust and signed portable bundles.
 - [ ] Key rotation and owner recovery workflow.
 
-## P1 — Local node and realm
-- [ ] Benchmark Rust and TypeScript libp2p implementations; record platform and mobile support.
-- [ ] Implement node identity and secure peer handshake.
-- [ ] Implement mDNS discovery and QR/manual fallback.
-- [ ] Implement realm host/client and admission approval.
-- [ ] Implement capability grant/revoke and short-lived authorization.
-- [ ] Implement deterministic text-transform capability.
-- [ ] Implement task timeout, quotas, cancellation and idempotency.
+## P1 — Native LAN node
+- [x] Research Rust and JS libp2p transport/browser constraints; define acceptance matrix.
+- [ ] Build headless Rust node with persistent peer identity.
+- [ ] Add Tokio mDNS discovery and manual address fallback.
+- [ ] Add authenticated encrypted connection and peer status events.
+- [ ] Test on two physical computers on the same LAN.
+- [ ] Add conservative connection, stream, queue and payload limits.
+- [ ] Evaluate Android and iOS platform feasibility.
+- [ ] Implement Realm host/client and admission approval.
+- [ ] Implement capability grants and bounded request/response task.
 
 ## P2 — Developer experience
 - [x] CLI: doctor, init, entity create/list/show/export/import/sign/verify.
-- [x] CLI: audit list/sign/verify (current PR; pending CI).
+- [x] CLI: audit list/sign/verify.
 - [ ] Realm commands and local status dashboard.
 - [ ] Explain/trace view for policy decisions and task provenance.
 - [ ] Signed entity/skill bundle packer.
