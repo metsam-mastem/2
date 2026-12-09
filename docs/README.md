@@ -1,5 +1,8 @@
 # Documentation Index
 
+## Single-file master dossier
+Start with the [LDU Master Project Dossier](LDU_MASTER_DOSSIER.md) for the complete consolidated product, architecture, MVP, hardware, management, commercial, and repository-composition narrative.
+
 ## Start here
 1. [Project home](00-project/PROJECT_HOME.md)
 2. [Charter](00-project/CHARTER.md)
@@ -12,13 +15,13 @@
 
 ## Domains
 - `00-project/` — charter, manifesto, product governance.
-- `01-product/` — vision and requirements.
+- `01-product/` — vision, requirements, commercial hypotheses.
 - `02-domain/` — entity model and glossary.
 - `03-architecture/` — system, LAN realm, protocol.
 - `04-hardware/` — device family and SDK.
 - `05-security/` — threat and privacy baseline.
 - `06-delivery/` — MVP, E2E and acceptance.
-- `07-management/` — roadmap, PM, risks, metrics.
+- `07-management/` — roadmap, PM, risks, metrics, status.
 - `08-research/` — source register and repository integration.
 - `09-decisions/` — architecture decision records.
 - `10-reference/` — image and asset inventory.
@@ -32,4 +35,4 @@
 ![Evolution lifecycle](../assets/diagrams/evolution-lifecycle.svg)
 
 ## Status
-This is a documentation baseline. Product implementation and all runtime/hardware tests remain NOT RUN.
+Documentation baseline only. Product implementation and runtime/hardware tests remain NOT RUN.
