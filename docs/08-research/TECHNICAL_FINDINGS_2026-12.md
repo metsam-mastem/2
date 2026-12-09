@@ -28,3 +28,14 @@ Delegating a task to a peer that has a capability is much simpler than splitting
 
 ## Sources and caveats
 The findings above support architectural choices, not a claim that these components are already integrated. Re-check implementation status, license, security advisories and platform support before pinning dependencies. The official libp2p specs repository itself states that the specification set is incomplete.
+## 7. Canonical JSON is useful, but RFC 8785 is informational
+RFC 8785 defines deterministic JSON canonicalization for repeatable hashing/signing, including property sorting and constrained JSON number/string handling. It is an Informational RFC, not an Internet Standards Track specification. LDU should use a tested implementation and publish cross-language test vectors before signing production artifacts. Source: https://www.rfc-editor.org/rfc/rfc8785.html
+
+## 8. Important protocol refinement
+The first contract set now includes entity, capability, invitation, task, result, device, authorization grant, audit event and evolution record schemas. These are the shared language between software agents and physical gadgets. A device advertises only a bounded capability contract; it does not expose raw GPIO, shell or unrestricted memory as a capability by default.
+
+## Research references
+- libp2p protocol specifications: https://github.com/libp2p/specs
+- libp2p browser/WebRTC guide: https://github.com/libp2p/docs
+- RFC 8785 (Informational): https://www.rfc-editor.org/rfc/rfc8785.html
+- IETF Agentic Systems networking discussion: https://datatracker.ietf.org/meeting/127/materials/slides-127-gaia-libp2p-agntcy-networking-the-internet-of-agents-00
