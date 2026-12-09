@@ -96,6 +96,24 @@ if (packageValidator(permissionGrantPackage)) {
   console.log("PASS negative case: package cannot grant permissions");
 }
 
+
+const pathTraversalPackage = structuredClone(packageFixture);
+pathTraversalPackage.components[0].artifact_path = "artifacts/../../outside.json";
+if (packageValidator(pathTraversalPackage)) {
+  failures += 1;
+  console.error("FAIL negative case: package path traversal was accepted");
+} else {
+  console.log("PASS negative case: package artifact path traversal rejected");
+}
+const publicMemoryPackage = structuredClone(packageFixture);
+publicMemoryPackage.memory_export = { mode: "encrypted-selected-scopes", scopes: ["profile"], recipients: ["recipient:key-1"] };
+if (packageValidator(publicMemoryPackage)) {
+  failures += 1;
+  console.error("FAIL negative case: public-shell package with memory export was accepted");
+} else {
+  console.log("PASS negative case: public-shell export excludes memory");
+}
+
 if (failures > 0) {
   console.error(`Contract validation failed: ${failures} case(s)`);
   process.exit(1);
