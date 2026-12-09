@@ -10,7 +10,7 @@ From the repository root:
     source .venv/bin/activate
     pip install -e "prototype/python[dev]"
 
-On Windows, activate with .venv\\Scripts\\activate.
+On Windows, activate with .venv\Scripts\activate.
 
 ## Quick start
 
@@ -34,5 +34,8 @@ Exported bundles contain only a public entity descriptor and a SHA-256 integrity
 ## Not implemented
 Peer identity/handshake, signed manifests, realm host/join, LAN discovery, authorization enforcement, task execution, sync, model inference, device adapters and hardware control.
 
-## CI workflow\nThe Python prototype workflow runs unit tests and a CLI smoke test on pull requests.\n\n## Prototype status
+## CI workflow
+The Python prototype workflow runs unit tests and a CLI smoke test on pull requests.
+
+## Prototype status
 The CLI is a reference implementation to exercise entity persistence and export boundaries while production runtime language selection remains open. Tests run in GitHub Actions; no production-readiness claim is made.
