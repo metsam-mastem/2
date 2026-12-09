@@ -10,36 +10,28 @@
 
 ## Architecture and contracts
 - [System architecture](03-architecture/SYSTEM_ARCHITECTURE.md)
-- [Local Realm](03-architecture/LOCAL_REALM.md)
-- [Protocol interoperability](03-architecture/PROTOCOL_AND_INTEROP.md)
 - [Protocol profile v0.1](03-architecture/PROTOCOL_PROFILE_V0.1.md)
 - [Entity specification](02-domain/ENTITY_SPEC.md)
 - [Trust and identity](05-security/TRUST_AND_IDENTITY.md)
 - [Contract test strategy](06-delivery/CONTRACT_TEST_STRATEGY.md)
+- [Signature test strategy](06-delivery/SIGNATURE_TEST_STRATEGY.md)
 
 ## Developer and delivery
 - [Developer workflow](11-developer/DEVELOPER_WORKFLOW.md)
 - [Implementation backlog](11-developer/IMPLEMENTATION_BACKLOG.md)
 - [MVP vertical slice](06-delivery/MVP_VERTICAL_SLICE.md)
-- [End-to-end lifecycle](06-delivery/END_TO_END_LIFECYCLE.md)
 - [Roadmap](07-management/ROADMAP.md)
 - [Project status](07-management/PROJECT_STATUS.md)
 - [Python Seed prototype](../prototype/python/README.md)
 
 ## Machine-readable artifacts
-Nine JSON Schema contracts live in schemas/v0.1; nine reference fixtures live in examples/v0.1. Run npm install and npm run validate:contracts. GitHub Actions runs contract checks on pull requests and pushes to main.
+Ten JSON Schema contracts live in schemas/v0.1; ten reference fixtures live in examples/v0.1. Run npm install and npm run validate:contracts. GitHub Actions runs contract checks on pull requests and pushes to main.
 
-## Research and governance
+## Governance and research
 - [Technical findings](08-research/TECHNICAL_FINDINGS_2026-12.md)
 - [Repository integration](08-research/REPOSITORY_INTEGRATION.md)
 - [Architecture decision records](09-decisions/README.md)
 - [Image and asset register](10-reference/IMAGE_AND_ASSET_REGISTER.md)
 - [Conversation origin archive](../archive/CHAT-ORIGIN.md)
 
-## Visual map
-![LDU architecture](../assets/diagrams/ldu-architecture.svg)
-![Local Realm](../assets/diagrams/local-realm.svg)
-![Entity anatomy](../assets/diagrams/entity-anatomy.svg)
-![Evolution lifecycle](../assets/diagrams/evolution-lifecycle.svg)
-
-**Status:** contract validation CI is passing. The Python Seed prototype is under test. Peer runtime, LAN discovery, firmware and physical hardware remain NOT RUN.
+**Status:** local prototype supports detached manifest signatures in the current development branch. Peer runtime, LAN discovery, firmware and physical hardware remain NOT RUN.
