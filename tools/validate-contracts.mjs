@@ -18,15 +18,21 @@ for (const file of fs.readdirSync(schemaDir).filter((name) => name.endsWith(".sc
 
 const cases = [
   ["entity-volt.json", "entity-manifest.schema.json"],
-  ["capability-text-transform.json", "capability-descriptor.schema.json"]
+  ["capability-text-transform.json", "capability-descriptor.schema.json"],
+  ["realm-invitation.json", "realm-invitation.schema.json"],
+  ["task-envelope.json", "task-envelope.schema.json"],
+  ["task-result.json", "task-result.schema.json"],
+  ["device-simulator.json", "device-descriptor.schema.json"],
+  ["authorization-grant.json", "authorization-grant.schema.json"],
+  ["audit-event.json", "audit-event.schema.json"],
+  ["evolution-record.json", "evolution-record.schema.json"]
 ];
 
 let failures = 0;
 for (const [fixtureName, schemaName] of cases) {
   const fixture = JSON.parse(fs.readFileSync(path.join(exampleDir, fixtureName), "utf8"));
   const validate = ajv.getSchema(schemas.get(schemaName).$id);
-  const valid = validate(fixture);
-  if (!valid) {
+  if (!validate(fixture)) {
     failures += 1;
     console.error("FAIL", fixtureName, validate.errors);
   } else {
@@ -34,8 +40,7 @@ for (const [fixtureName, schemaName] of cases) {
   }
 }
 
-const entitySchema = schemas.get("entity-manifest.schema.json");
-const entityValidator = ajv.getSchema(entitySchema.$id);
+const entityValidator = ajv.getSchema(schemas.get("entity-manifest.schema.json").$id);
 const entityFixture = JSON.parse(fs.readFileSync(path.join(exampleDir, "entity-volt.json"), "utf8"));
 const unsafeEntity = structuredClone(entityFixture);
 unsafeEntity.memory_policy.private_by_default = false;
@@ -46,8 +51,7 @@ if (entityValidator(unsafeEntity)) {
   console.log("PASS negative case: public-by-default memory rejected");
 }
 
-const capabilitySchema = schemas.get("capability-descriptor.schema.json");
-const capabilityValidator = ajv.getSchema(capabilitySchema.$id);
+const capabilityValidator = ajv.getSchema(schemas.get("capability-descriptor.schema.json").$id);
 const capabilityFixture = JSON.parse(fs.readFileSync(path.join(exampleDir, "capability-text-transform.json"), "utf8"));
 const unboundedCapability = structuredClone(capabilityFixture);
 delete unboundedCapability.limits.timeout_ms;
@@ -58,8 +62,19 @@ if (capabilityValidator(unboundedCapability)) {
   console.log("PASS negative case: missing execution timeout rejected");
 }
 
+const taskValidator = ajv.getSchema(schemas.get("task-envelope.schema.json").$id);
+const taskFixture = JSON.parse(fs.readFileSync(path.join(exampleDir, "task-envelope.json"), "utf8"));
+const unauthorizedTask = structuredClone(taskFixture);
+delete unauthorizedTask.authorization_ref;
+if (taskValidator(unauthorizedTask)) {
+  failures += 1;
+  console.error("FAIL negative case: task without authorization reference was accepted");
+} else {
+  console.log("PASS negative case: missing authorization reference rejected");
+}
+
 if (failures > 0) {
   console.error(`Contract validation failed: ${failures} case(s)`);
   process.exit(1);
 }
-console.log("All contract checks passed.");
+console.log(`All ${cases.length} contract fixtures and negative checks passed.`);
