@@ -219,7 +219,7 @@ The conversation mentioned NIBIA Fabric, NVIDIA Personal AI Router, PHOS, libp2p
 
 ### Delivered and present in the repository
 - Project charter, product and architecture documentation, roadmap, risk register, ADRs and original SVG diagrams.
-- Eleven JSON Schema contracts and eleven reference fixtures, validated by the Node/Ajv contract workflow.
+- Twelve JSON Schema contracts and twelve reference fixtures, validated by the Node/Ajv contract workflow.
 - Python Seed CLI with local workspace initialization, encrypted-at-rest Ed25519 owner key, entity create/list/show/export/import.
 - Detached Ed25519 manifest sign/verify with workspace-owner binding.
 - JSONL audit events with sequence numbers, previous-event hashes and per-event hashes; owner-signed audit checkpoints and verification.
@@ -304,8 +304,8 @@ Browser transport constraints, mobile local-network permissions, and global NAT 
 
 ## K. Authoritative status and next build boundary (2026-12-10)
 
-This section supersedes older status sentences in the historical addenda above. The repository currently has eleven schema/fixture pairs and a working local-only Python Seed reference prototype with local signing and audit checkpoints. The native LAN node is still a planned spike: no Rust runtime, mDNS discovery, authenticated peer handshake, Realm admission or cross-peer task execution is present yet. No physical hardware or firmware has been tested.
+This section supersedes older status sentences in the historical addenda above. The repository currently has twelve schema/fixture pairs and a working local-only Python Seed reference prototype with local signing and audit checkpoints. The native LAN node is still a planned spike: no Rust runtime, mDNS discovery, authenticated peer handshake, Realm admission or cross-peer task execution is present yet. No physical hardware or firmware has been tested.
 
 The next implementation target is intentionally narrow: a reproducible headless native node with persistent peer identity, LAN-only binding, discovery, authenticated encrypted peer session, bounded resources, and clean reconnect behavior. Only after that transport slice passes on two physical computers should task execution and Realm admission be layered on.
 
-The product's portable packaging concept is specified separately in [Entity DNA Package Specification](02-domain/ENTITY_DNA_PACKAGE_SPEC.md). That specification is a proposed package contract, not an implemented feature or a new v0.1 schema.
+The product's portable packaging concept is specified separately in [Entity DNA Package Specification](02-domain/ENTITY_DNA_PACKAGE_SPEC.md). The package model now has a first machine-readable v0.1 manifest schema and fixture; archive packaging, signing, trust verification and import remain unimplemented.

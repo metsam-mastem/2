@@ -29,7 +29,7 @@
 - [Python Seed prototype](../prototype/python/README.md)
 
 ## Machine-readable artifacts
-Eleven JSON Schema contracts and eleven reference fixtures live in schemas/v0.1 and examples/v0.1. Run npm install and npm run validate:contracts. GitHub Actions runs contract checks on pull requests and pushes to main.
+Twelve JSON Schema contracts and twelve reference fixtures live in schemas/v0.1 and examples/v0.1. Run npm install and npm run validate:contracts. GitHub Actions runs contract checks on pull requests and pushes to main.
 
 ## Governance and research
 - [Technical findings](08-research/TECHNICAL_FINDINGS_2026-12.md)

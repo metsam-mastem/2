@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ldu.dev/schemas/v0.1/entity-package-manifest.schema.json",
+  "title": "LDU Entity Package Manifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "package_id",
+    "entity_id",
+    "source_revision",
+    "created_at",
+    "export_profile",
+    "components",
+    "dependencies",
+    "compatibility",
+    "permission_requirements",
+    "memory_export",
+    "provenance"
+  ],
+  "properties": {
+    "spec": {
+      "const": "ldu.entity-package/v0.1"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "^urn:ldu:package:[a-zA-Z0-9._:-]{3,180}$"
+    },
+    "entity_id": {
+      "type": "string",
+      "pattern": "^urn:ldu:entity:[a-zA-Z0-9._:-]{3,180}$"
+    },
+    "source_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "export_profile": {
+      "enum": [
+        "public-shell",
+        "portable-build",
+        "encrypted-continuity-backup",
+        "developer-source"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "component_id",
+          "kind",
+          "version",
+          "artifact_path",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "properties": {
+          "component_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "kind": {
+            "enum": [
+              "persona",
+              "skill",
+              "brain",
+              "body",
+              "firmware-metadata",
+              "documentation"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "artifact_path": {
+            "type": "string",
+            "pattern": "^artifacts/(?!.*(?:^|/)\\.\\.?(/|$))[A-Za-z0-9._/-]+$",
+            "maxLength": 512
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1073741824
+          },
+          "media_type": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 128
+          },
+          "license_id": {
+            "type": "string",
+            "maxLength": 160
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "component_id",
+          "version_range",
+          "source"
+        ],
+        "properties": {
+          "component_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "version_range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "source": {
+            "enum": [
+              "bundled",
+              "registry",
+              "external"
+            ]
+          },
+          "source_ref": {
+            "type": "string",
+            "maxLength": 512
+          }
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime_api",
+        "platforms",
+        "architectures"
+      ],
+      "properties": {
+        "runtime_api": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "architectures": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "minimum_runtime_version": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    },
+    "permission_requirements": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_id",
+          "scopes",
+          "privileged"
+        ],
+        "properties": {
+          "capability_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "scopes": {
+            "type": "array",
+            "maxItems": 32,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "privileged": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "memory_export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "scopes",
+        "recipients"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "none",
+            "encrypted-selected-scopes"
+          ]
+        },
+        "scopes": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "recipients": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scopes": {
+                "maxItems": 0
+              },
+              "recipients": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "encrypted-selected-scopes"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scopes": {
+                "minItems": 1
+              },
+              "recipients": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_manifest_sha256",
+        "source_owner_key_id"
+      ],
+      "properties": {
+        "source_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_owner_key_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "source_uri": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "export_profile": {
+            "const": "public-shell"
+          }
+        },
+        "required": [
+          "export_profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "memory_export": {
+            "properties": {
+              "mode": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "export_profile": {
+            "const": "encrypted-continuity-backup"
+          }
+        },
+        "required": [
+          "export_profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "memory_export": {
+            "properties": {
+              "mode": {
+                "const": "encrypted-selected-scopes"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

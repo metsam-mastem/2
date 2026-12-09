@@ -6,7 +6,7 @@
 
 ## Completed and merged
 - Project charter, manifesto, product, architecture, management and research documentation.
-- Eleven JSON Schema contracts and eleven reference fixtures; contract CI passes.
+- Twelve JSON Schema contracts and twelve reference fixtures; contract CI passes.
 - Python Seed local workspace and encrypted Ed25519 owner key.
 - Entity create/list/show, public descriptor export/import.
 - Detached Ed25519 manifest sign/verify with owner-key binding.
@@ -64,3 +64,8 @@ The Python Seed is not the network runtime. A successful CI run is not evidence 
 Deliver a headless native node that (1) creates and persists a peer identity, (2) binds only to an explicitly selected LAN interface, (3) discovers peers on a supported subnet with manual-address fallback, (4) authenticates and encrypts the session, (5) enforces connection/stream/queue/payload/time limits, and (6) reports clean disconnect/reconnect. Validate on two physical computers before declaring LAN transport PASS.
 
 Entity DNA packaging is currently a design specification only; it must not be reported as shipped or interoperable until a package schema, signer/verifier, compatibility checks and round-trip tests exist.
+
+
+## Entity DNA package contract increment — 2026-12-10
+
+A first machine-readable Entity DNA package-manifest contract and reference fixture have been added to the validation suite. The contract is deliberately metadata-only: it describes components, artifact digests, dependencies, platform compatibility and permission requirements. It does not grant permissions, execute package content, install artifacts or export private memory by default. The schema's conditional memory-export rule requires recipient identities when encrypted selected scopes are requested. This is a package-manifest contract only; deterministic archive packing, package signatures, signer trust, import quarantine and migration remain unimplemented.

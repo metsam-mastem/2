@@ -1,0 +1,50 @@
+{
+  "spec": "ldu.entity-package/v0.1",
+  "package_id": "urn:ldu:package:demo:volt-r1",
+  "entity_id": "urn:ldu:entity:demo:volt-001",
+  "source_revision": 1,
+  "created_at": "2026-12-10T12:00:00Z",
+  "export_profile": "public-shell",
+  "components": [
+    {
+      "component_id": "skill:text.transform",
+      "kind": "skill",
+      "version": "1.0.0",
+      "artifact_path": "artifacts/skills/text-transform/descriptor.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 512,
+      "media_type": "application/json",
+      "license_id": "MIT"
+    }
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "runtime_api": "ldu.runtime/v0.1",
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "architectures": [
+      "x86_64",
+      "aarch64"
+    ]
+  },
+  "permission_requirements": [
+    {
+      "capability_id": "text.transform",
+      "scopes": [
+        "input.text"
+      ],
+      "privileged": false
+    }
+  ],
+  "memory_export": {
+    "mode": "none",
+    "scopes": [],
+    "recipients": []
+  },
+  "provenance": {
+    "source_manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source_owner_key_id": "key:local-owner-demo"
+  }
+}
