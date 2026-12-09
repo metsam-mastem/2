@@ -6,10 +6,25 @@ Move from idea → reproducible issue → branch → tested change → review �
 ## Repository map
 - schemas/: machine-readable public contracts.
 - examples/: valid reference fixtures.
+- prototype/python/: experimental local entity bootstrap CLI.
 - docs/: product, architecture, security and governance.
-- src/: future runtime packages.
-- tests/: schema, contract, integration and security tests.
+- src/: future production runtime packages after language decision.
+- tests/: contract, integration and security tests.
 - tools/: generators, validators and release automation.
+
+## Run the current prototype
+From repository root:
+
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -e "prototype/python[dev]"
+    ldu doctor
+    ldu init --name "My Workshop"
+    ldu entity create --name "Volt" --capability text.transform
+    ldu entity list
+    pytest prototype/python/tests -q
+
+The Python Seed prototype is local-only. It creates an encrypted owner key and validated entity descriptor; it does not yet create signed manifests or network peers.
 
 ## Contributor path
 1. Read root README and master dossier.
@@ -35,7 +50,7 @@ A change is not done because it compiles on one machine. Acceptance, tests, docs
 ## Developer productivity backlog
 - ldu doctor: runtime versions, ports, storage, adapters and network permissions.
 - ldu init: local owner identity and first entity.
-- ldu realm create/join/list/leave: realm lifecycle.
+- ldu realm create/join/list/leave: room lifecycle.
 - ldu entity inspect/export/import: portable entity lifecycle.
 - ldu task run/status/cancel: bounded task operation.
 - ldu dev validate: schema and fixture validation.
@@ -43,4 +58,4 @@ A change is not done because it compiles on one machine. Acceptance, tests, docs
 - ldu dev trace: correlate task, peer, capability and audit events.
 - ldu pack: reproducible signed entity/skill bundles.
 
-These commands are requirements, not existing executables.
+Only doctor, init and local entity create/list/show/export/import exist in the prototype. Other commands are requirements, not existing executables.
