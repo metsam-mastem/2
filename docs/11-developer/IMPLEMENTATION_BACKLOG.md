@@ -1,18 +1,16 @@
 # Implementation Backlog — First Executable Milestones
 
-This backlog is ordered by dependency, not excitement. Every item needs an issue, acceptance tests and a traceability link.
-
 ## P0 — Contract and local identity
 - [x] Validate published schemas and fixtures in CI.
-- [x] Implement local entity create/list/inspect/export/import prototype with stable entity ID.
-- [x] Generate local Ed25519 owner key encrypted at rest.
-- [x] Sign local manifest bytes with a detached Ed25519 signature and verify integrity.
-- [ ] Add cross-device public-key trust and signed portable bundles.
-- [ ] Implement append-only signed audit records with hash chaining.
-- [ ] Add key rotation and owner recovery workflow.
+- [x] Local entity create/list/inspect/export/import prototype with stable entity ID.
+- [x] Encrypted local Ed25519 owner key.
+- [x] Detached Ed25519 manifest sign/verify prototype.
+- [x] Append-only local audit chain and signed checkpoints (current PR; pending CI).
+- [ ] Cross-device public-key trust and signed portable bundles.
+- [ ] Key rotation and owner recovery workflow.
 
 ## P1 — Local node and realm
-- [ ] Spike Rust and TypeScript libp2p implementations; record benchmarks and platform matrix.
+- [ ] Benchmark Rust and TypeScript libp2p implementations; record platform and mobile support.
 - [ ] Implement node identity and secure peer handshake.
 - [ ] Implement mDNS discovery and QR/manual fallback.
 - [ ] Implement realm host/client and admission approval.
@@ -21,10 +19,11 @@ This backlog is ordered by dependency, not excitement. Every item needs an issue
 - [ ] Implement task timeout, quotas, cancellation and idempotency.
 
 ## P2 — Developer experience
-- [x] CLI bootstrap: doctor, init, entity inspect/list/export/import/sign/verify (Python reference prototype).
+- [x] CLI: doctor, init, entity create/list/show/export/import/sign/verify.
+- [x] CLI: audit list/sign/verify (current PR; pending CI).
 - [ ] Realm commands and local status dashboard.
 - [ ] Explain/trace view for policy decisions and task provenance.
-- [ ] Entity and skill bundle export/import with signatures.
+- [ ] Signed entity/skill bundle packer.
 - [ ] Reproducible dev environment and one-command tests.
 
 ## P3 — Hardware
