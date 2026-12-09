@@ -25,7 +25,8 @@ const cases = [
   ["device-simulator.json", "device-descriptor.schema.json"],
   ["authorization-grant.json", "authorization-grant.schema.json"],
   ["audit-event.json", "audit-event.schema.json"],
-  ["evolution-record.json", "evolution-record.schema.json"]
+  ["evolution-record.json", "evolution-record.schema.json"],
+  ["manifest-signature-placeholder.json", "manifest-signature.schema.json"]
 ];
 
 let failures = 0;
