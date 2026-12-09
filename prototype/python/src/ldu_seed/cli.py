@@ -67,13 +67,15 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Workspace: not initialized ({exc})")
             return 0
         if args.action == "init":
-            root = init_workspace(args.name)
             passphrase = os.environ.get("LDU_OWNER_KEY_PASSWORD")
             if not passphrase:
                 passphrase = getpass.getpass("Create owner-key passphrase (min 12 chars): ")
                 confirmation = getpass.getpass("Confirm passphrase: ")
                 if passphrase != confirmation:
                     raise ValueError("Passphrases do not match.")
+            if len(passphrase) < 12:
+                raise ValueError("Owner-key passphrase must contain at least 12 characters.")
+            root = init_workspace(args.name)
             key_id = create_owner_key(root / "keys", passphrase)
             config = load_config()
             config["owner_key_id"] = key_id
