@@ -244,6 +244,8 @@ The repository now contains JSON Schema Draft 2020-12 definitions for:
 - Audit Event
 - Evolution Record
 
+All nine v0.1 contracts now have reference fixtures and are included in the validation script.
+
 Reference fixtures are under examples/v0.1. These contracts are the interoperability boundary for future Rust, TypeScript, Python, MCU and browser adapters. A schema is a contract, not proof of a running feature.
 
 ## B. Protocol profile refinement
