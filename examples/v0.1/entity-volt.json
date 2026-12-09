@@ -1,0 +1,5 @@
+{
+ "spec":"ldu.entity/v0.1","entity_id":"urn:ldu:entity:demo:volt-001","display_name":"Volt","owner_key_id":"key:local-owner-demo","created_at":"2026-12-09T12:00:00Z",
+ "persona_ref":"persona://demo/volt/1","brain_profiles":[{"kind":"signal-analysis","runtime":"deterministic","ref":"builtin://signal-rules/1"}],"capabilities":["text.transform","signal.analyze"],"body_refs":["device://simulator/companion-s"],
+ "memory_policy":{"private_by_default":true,"shared_scopes":[],"retention_days":365},"network_policy":{"realm_join":"approval-required","discoverable":false},"resource_profile":{"cpu_millicores":250,"memory_mb":128,"storage_mb":64},"lineage":{"parent_entity_ids":[],"revision":1}
+}

@@ -1,0 +1,13 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://ldu.dev/schemas/v0.1/entity-manifest.schema.json","title":"LDU Entity Manifest v0.1","type":"object","additionalProperties":false,
+ "required":["spec","entity_id","display_name","owner_key_id","created_at","capabilities","memory_policy","network_policy"],
+ "properties":{
+  "spec":{"const":"ldu.entity/v0.1"},"entity_id":{"type":"string","pattern":"^urn:ldu:entity:[a-zA-Z0-9._:-]{3,180}$"},"display_name":{"type":"string","minLength":1,"maxLength":80},"owner_key_id":{"type":"string","minLength":1,"maxLength":160},"created_at":{"type":"string","format":"date-time"},
+  "persona_ref":{"type":"string","maxLength":512},"brain_profiles":{"type":"array","maxItems":32,"items":{"type":"object","additionalProperties":false,"required":["kind","runtime"],"properties":{"kind":{"type":"string","maxLength":64},"runtime":{"enum":["local","peer-offered","remote-opt-in","deterministic"]},"ref":{"type":"string","maxLength":512}}}},
+  "capabilities":{"type":"array","maxItems":128,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":160}},"body_refs":{"type":"array","maxItems":32,"items":{"type":"string","maxLength":512}},
+  "memory_policy":{"type":"object","additionalProperties":false,"required":["private_by_default","shared_scopes"],"properties":{"private_by_default":{"const":true},"shared_scopes":{"type":"array","maxItems":32,"items":{"type":"string","maxLength":128}},"retention_days":{"type":"integer","minimum":0,"maximum":36500}}},
+  "network_policy":{"type":"object","additionalProperties":false,"required":["realm_join"],"properties":{"realm_join":{"enum":["approval-required","owner-only","disabled"]},"discoverable":{"type":"boolean","default":false}}},
+  "resource_profile":{"type":"object","additionalProperties":false,"properties":{"cpu_millicores":{"type":"integer","minimum":0,"maximum":1048576},"memory_mb":{"type":"integer","minimum":0,"maximum":1048576},"storage_mb":{"type":"integer","minimum":0,"maximum":1048576}}},
+  "lineage":{"type":"object","additionalProperties":false,"properties":{"parent_entity_ids":{"type":"array","maxItems":16,"items":{"type":"string"}},"revision":{"type":"integer","minimum":1},"previous_manifest_hash":{"type":"string","pattern":"^[a-f0-9]{64}$"}}}
+ }
+}

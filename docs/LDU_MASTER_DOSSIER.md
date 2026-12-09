@@ -227,3 +227,43 @@ Executable runtime, schema validators, CLI, web/mobile client, LAN discovery imp
 
 ## 19. Complete documentation package
 See [documentation index](README.md) and [project home](00-project/PROJECT_HOME.md). The [conversation archive](../archive/CHAT-ORIGIN.md) preserves the user's prompts verbatim and the assistant's substantive design decisions as a normalized reconstruction. The exact rendered image-search thumbnails from the earlier chat were not available as transferable source files; the SVGs in this repository are original diagrams.
+
+
+---
+
+# Development Addendum v0.2 — From concept to buildable platform
+
+## A. Machine-readable protocol contracts
+The repository now contains JSON Schema Draft 2020-12 definitions for:
+- Entity Manifest
+- Capability Descriptor
+- Realm Invitation
+- Task Envelope and Task Result
+- Device Descriptor
+- Authorization Grant
+- Audit Event
+- Evolution Record
+
+All nine v0.1 contracts now have reference fixtures and are included in the validation script.
+
+Reference fixtures are under examples/v0.1. These contracts are the interoperability boundary for future Rust, TypeScript, Python, MCU and browser adapters. A schema is a contract, not proof of a running feature.
+
+## B. Protocol profile refinement
+Native peer networking prefers libp2p, with mDNS for LAN discovery and reviewed secure handshakes. The concrete language binding remains open pending a prototype spike. Browser UI talks to its local native node through an authenticated loopback gateway. Global relay/federation is deferred. JSON signing is planned around RFC 8785 JCS, noting that RFC 8785 is Informational rather than Internet Standards Track.
+
+## C. Trust and permission refinement
+Entity ID, peer ID, owner key, device identity and session key are separate. Authentication does not imply authorization. A task must reference a separately issued, scoped, expiring, quota-limited grant. Private memory is never part of a public manifest.
+
+## D. Developer productivity
+A Node-based contract validator and GitHub Actions workflow have been added. Run npm install and npm run validate:contracts. The workflow must be observed passing before this toolchain is considered verified. Developer workflow, PR template, feature issue template and a staged implementation backlog are included.
+
+## E. New product opportunities
+1. **Capability Passport:** signed capability and resource profile for every gadget.
+2. **Explainable Delegation:** show why a peer received a task, what it can access, and why alternatives were rejected.
+3. **Offline Project Capsule:** portable signed bundle of project brief, tasks, artifacts, source references and provenance for USB/LAN exchange.
+4. **Simulator/Hardware Parity:** simulator and real device implement identical capability contracts.
+5. **Realm Observability:** peer health, task traces, queue depth, resource use, policy denials and link quality without collecting private memory.
+6. **Human-approved Evolution:** show a diff, test report and rollback point before a new entity revision becomes active.
+
+## F. Current implementation truth
+The repository now has schemas, fixtures, validation tooling and CI configuration. It still does not have a running entity runtime, peer networking, LAN room, firmware or custom hardware. CI and schema tests are pending observation on GitHub Actions. The next build target is local entity create/load/export, then the two-peer LAN vertical slice.

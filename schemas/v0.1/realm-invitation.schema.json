@@ -1,0 +1,5 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://ldu.dev/schemas/v0.1/realm-invitation.schema.json","title":"LDU Realm Invitation v0.1","type":"object","additionalProperties":false,
+ "required":["spec","realm_id","host_peer_id","issued_at","expires_at","nonce","protocol_range","admission"],
+ "properties":{"spec":{"const":"ldu.invitation/v0.1"},"realm_id":{"type":"string","minLength":8,"maxLength":160},"host_peer_id":{"type":"string","minLength":8,"maxLength":256},"issued_at":{"type":"string","format":"date-time"},"expires_at":{"type":"string","format":"date-time"},"nonce":{"type":"string","minLength":16,"maxLength":256},"protocol_range":{"type":"object","additionalProperties":false,"required":["min","max"],"properties":{"min":{"type":"string"},"max":{"type":"string"}}},"admission":{"enum":["approval-required","single-use-approved"]},"token_hint":{"type":"string","maxLength":64},"signature":{"type":"string","maxLength":1024}}
+}
