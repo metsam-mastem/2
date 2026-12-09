@@ -8,6 +8,10 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 
+def key_id_from_public_key(public_key) -> str:
+    return key_id_from_public_key(public_key)
+
+
 def create_owner_key(keys_dir: Path, passphrase: str) -> str:
     if not passphrase or len(passphrase) < 12:
         raise ValueError("Owner-key passphrase must contain at least 12 characters.")
