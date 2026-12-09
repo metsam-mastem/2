@@ -1,7 +1,7 @@
 # Documentation Index
 
 ## Primary entry points
-- [LDU Master Project Dossier](LDU_MASTER_DOSSIER.md) — consolidated product and architecture.
+- [LDU Master Project Dossier](LDU_MASTER_DOSSIER.md)
 - [Project home](00-project/PROJECT_HOME.md)
 - [Charter](00-project/CHARTER.md)
 - [Manifesto](00-project/MANIFESTO.md)
@@ -24,13 +24,10 @@
 - [End-to-end lifecycle](06-delivery/END_TO_END_LIFECYCLE.md)
 - [Roadmap](07-management/ROADMAP.md)
 - [Project status](07-management/PROJECT_STATUS.md)
+- [Python Seed prototype](../prototype/python/README.md)
 
 ## Machine-readable artifacts
-- schemas/v0.1 — JSON Schema contracts.
-- examples/v0.1 — valid reference fixtures.
-- tools/validate-contracts.mjs — validator.
-- npm run validate:contracts — local validation command.
-- .github/workflows/contracts.yml — pull request and main-branch CI.
+Nine JSON Schema contracts live in schemas/v0.1; nine reference fixtures live in examples/v0.1. Run npm install and npm run validate:contracts. GitHub Actions runs contract checks on pull requests and pushes to main.
 
 ## Research and governance
 - [Technical findings](08-research/TECHNICAL_FINDINGS_2026-12.md)
@@ -45,4 +42,4 @@
 ![Entity anatomy](../assets/diagrams/entity-anatomy.svg)
 ![Evolution lifecycle](../assets/diagrams/evolution-lifecycle.svg)
 
-**Status:** contract validation tooling has been added; CI has not yet been observed running. Runtime, firmware and physical hardware remain NOT RUN.
+**Status:** contract validation CI is passing. The Python Seed prototype is under test. Peer runtime, LAN discovery, firmware and physical hardware remain NOT RUN.
