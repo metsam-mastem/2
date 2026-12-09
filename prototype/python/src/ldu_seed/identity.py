@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import os
 import hashlib
+import os
 from pathlib import Path
 
 from cryptography.hazmat.primitives import serialization
@@ -9,7 +9,13 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 
 def key_id_from_public_key(public_key) -> str:
-    return key_id_from_public_key(public_key)
+    fingerprint = hashlib.sha256(
+        public_key.public_bytes(
+            encoding=serialization.Encoding.Raw,
+            format=serialization.PublicFormat.Raw
+        )
+    ).hexdigest()[:24]
+    return f"key:ed25519:{fingerprint}"
 
 
 def create_owner_key(keys_dir: Path, passphrase: str) -> str:
@@ -35,10 +41,4 @@ def create_owner_key(keys_dir: Path, passphrase: str) -> str:
     public_path.write_bytes(public_bytes)
     if os.name != "nt":
         os.chmod(private_path, 0o600)
-    fingerprint = hashlib.sha256(
-        public_key.public_bytes(
-            encoding=serialization.Encoding.Raw,
-            format=serialization.PublicFormat.Raw
-        )
-    ).hexdigest()[:24]
-    return f"key:ed25519:{fingerprint}"
+    return key_id_from_public_key(public_key)
