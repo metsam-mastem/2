@@ -13,3 +13,4 @@
 | ADR-0009 | Python reference prototype, not runtime lock-in | Accepted |
 | ADR-0010 | Detached manifest signatures for local prototype | Accepted |
 | ADR-0011 | Hash-chained local audit with signed checkpoints | Accepted for prototype |
+| ADR-0012 | Rust as leading native-node prototype candidate | Accepted for measured spike |
