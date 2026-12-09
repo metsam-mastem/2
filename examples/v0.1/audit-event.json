@@ -1,0 +1,1 @@
+{"spec":"ldu.audit/v0.1","event_id":"event:demo:000000000001","occurred_at":"2026-12-09T12:00:01Z","actor_peer_id":"12D3KooWHostExamplePeer","event_type":"task.completed","outcome":"succeeded","subject_ref":"task:demo:000000000001","sequence":1,"details":{"capability_id":"text.transform"}}
