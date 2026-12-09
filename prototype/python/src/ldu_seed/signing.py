@@ -9,6 +9,7 @@ from typing import Any
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 
+from .audit import append_event
 from .contracts import validate_entity
 from .entities import find_entity
 from .identity import key_id_from_public_key
@@ -49,6 +50,7 @@ def sign_entity(entity_id: str, passphrase: str, cwd: Path | None = None) -> Pat
     target = signature_path(manifest_path, cwd)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    append_event("entity.signed", "succeeded", entity_id, {"signer_key_id": signer_key_id}, cwd)
     return target
 
 

@@ -1,0 +1,5 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://ldu.dev/schemas/v0.1/audit-checkpoint.schema.json","title":"LDU Signed Audit Checkpoint v0.1","type":"object","additionalProperties":false,
+ "required":["spec","signer_key_id","sequence","head_hash","signature_b64","signed_bytes"],
+ "properties":{"spec":{"const":"ldu.audit-checkpoint/v0.1"},"signer_key_id":{"type":"string","pattern":"^key:ed25519:[a-f0-9]{24}$"},"sequence":{"type":"integer","minimum":1},"head_hash":{"type":"string","pattern":"^[a-f0-9]{64}$"},"signature_b64":{"type":"string","pattern":"^[A-Za-z0-9+/]{86}==$"},"signed_bytes":{"const":"canonical-json-v1"}}
+}

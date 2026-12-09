@@ -1,0 +1,8 @@
+{
+  "spec": "ldu.audit-checkpoint/v0.1",
+  "signer_key_id": "key:ed25519:0123456789abcdef01234567",
+  "sequence": 1,
+  "head_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "signature_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+  "signed_bytes": "canonical-json-v1"
+}

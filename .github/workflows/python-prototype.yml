@@ -44,3 +44,6 @@ jobs:
           ldu entity list
           ldu entity sign "$entity_id"
           ldu entity verify "$entity_id"
+          ldu audit list
+          ldu audit sign
+          ldu audit verify

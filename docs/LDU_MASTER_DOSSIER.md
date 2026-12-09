@@ -279,3 +279,9 @@ The next implementation increment is manifest signing/verification, append-only 
 The Seed prototype now has a detached Ed25519 signature sidecar for local entity manifests. Signing checks that the workspace owner key matches the entity owner key. Verification checks the sidecar identity, SHA-256 digest and Ed25519 signature over the exact manifest file bytes. Any byte-level change invalidates verification.
 
 This is deliberately a local prototype profile. It does not yet establish cross-device trust, key rotation, multi-owner delegation or signed portable bundles. Production protocol signing must use the canonicalization profile and cross-language test vectors, not assume that the prototype's exact-file-byte approach is the final wire format.
+
+
+## I. Signed local audit and provenance
+Entity lifecycle operations now append JSONL audit events with monotonically increasing sequence numbers, previous-event hashes and per-event SHA-256 hashes. The owner can sign a checkpoint of the current chain head using the workspace Ed25519 key. Verification checks the full chain and the checkpoint signature, and reports whether the signed checkpoint covers the latest event.
+
+The audit log is local and avoids private memory, prompts and credentials. A hash chain alone cannot stop an attacker who can rewrite the entire local file; a preserved owner-signed checkpoint anchors a specific prefix. External trust anchors, remote replication, immutable timestamping and key rotation remain future work.

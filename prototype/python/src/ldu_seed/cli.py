@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .audit import AuditError, read_events, sign_audit_checkpoint, verify_audit
 from .contracts import ContractError
 from .entities import create_entity, entity_files, export_entity, find_entity, import_entity
 from .identity import create_owner_key
@@ -27,6 +28,12 @@ def build_parser() -> argparse.ArgumentParser:
     init = commands.add_parser("init", help="initialize a local LDU workspace")
     init.add_argument("--name", required=True)
     init.set_defaults(action="init")
+
+    audit = commands.add_parser("audit", help="inspect and verify local audit history")
+    audit_commands = audit.add_subparsers(dest="audit_command", required=True)
+    audit_commands.add_parser("list", help="list local audit events").set_defaults(action="audit-list")
+    audit_commands.add_parser("verify", help="verify audit chain and owner checkpoint").set_defaults(action="audit-verify")
+    audit_commands.add_parser("sign", help="sign the current audit head").set_defaults(action="audit-sign")
 
     entity = commands.add_parser("entity", help="manage local entity descriptors")
     entity_commands = entity.add_subparsers(dest="entity_command", required=True)
@@ -93,6 +100,18 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Owner key ID: {key_id}")
             print("Private key is encrypted at rest and never exported. Back it up securely.")
             return 0
+        if args.action == "audit-list":
+            for event in read_events():
+                print(json.dumps(event, ensure_ascii=False))
+            return 0
+        if args.action == "audit-verify":
+            print(json.dumps(verify_audit(), indent=2))
+            return 0
+        if args.action == "audit-sign":
+            passphrase = os.environ.get("LDU_OWNER_KEY_PASSWORD") or getpass.getpass("Owner-key passphrase: ")
+            checkpoint = sign_audit_checkpoint(passphrase)
+            print(f"Signed audit checkpoint: {checkpoint}")
+            return 0
         if args.action == "entity-create":
             manifest = create_entity(args.name, args.capability)
             print(json.dumps(manifest, indent=2, ensure_ascii=False))
@@ -123,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
             verify_entity(args.entity_id)
             print("Manifest signature: VALID")
             return 0
-    except (WorkspaceError, ContractError, FileNotFoundError, FileExistsError, ValueError) as exc:
+    except (WorkspaceError, ContractError, AuditError, FileNotFoundError, FileExistsError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
     return 1

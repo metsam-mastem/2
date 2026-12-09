@@ -8,13 +8,15 @@
 - [Product vision](01-product/PRODUCT_VISION.md)
 - [PRD](01-product/PRD.md)
 
-## Architecture and contracts
+## Architecture, trust and contracts
 - [System architecture](03-architecture/SYSTEM_ARCHITECTURE.md)
 - [Protocol profile v0.1](03-architecture/PROTOCOL_PROFILE_V0.1.md)
 - [Entity specification](02-domain/ENTITY_SPEC.md)
 - [Trust and identity](05-security/TRUST_AND_IDENTITY.md)
+- [Audit and provenance](05-security/AUDIT_AND_PROVENANCE.md)
 - [Contract test strategy](06-delivery/CONTRACT_TEST_STRATEGY.md)
 - [Signature test strategy](06-delivery/SIGNATURE_TEST_STRATEGY.md)
+- [Audit test strategy](06-delivery/AUDIT_TEST_STRATEGY.md)
 
 ## Developer and delivery
 - [Developer workflow](11-developer/DEVELOPER_WORKFLOW.md)
@@ -25,7 +27,7 @@
 - [Python Seed prototype](../prototype/python/README.md)
 
 ## Machine-readable artifacts
-Ten JSON Schema contracts live in schemas/v0.1; ten reference fixtures live in examples/v0.1. Run npm install and npm run validate:contracts. GitHub Actions runs contract checks on pull requests and pushes to main.
+Eleven JSON Schema contracts live in schemas/v0.1; eleven reference fixtures live in examples/v0.1. Run npm install and npm run validate:contracts. GitHub Actions runs contract checks on pull requests and pushes to main.
 
 ## Governance and research
 - [Technical findings](08-research/TECHNICAL_FINDINGS_2026-12.md)
@@ -34,4 +36,4 @@ Ten JSON Schema contracts live in schemas/v0.1; ten reference fixtures live in e
 - [Image and asset register](10-reference/IMAGE_AND_ASSET_REGISTER.md)
 - [Conversation origin archive](../archive/CHAT-ORIGIN.md)
 
-**Status:** local prototype supports detached manifest signatures in the current development branch. Peer runtime, LAN discovery, firmware and physical hardware remain NOT RUN.
+**Status:** local prototype has entity signatures and a hash-chained audit log with signed checkpoints in development. Peer runtime, LAN discovery, firmware and physical hardware remain NOT RUN.
