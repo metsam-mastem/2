@@ -10,7 +10,7 @@ From the repository root:
     source .venv/bin/activate
     pip install -e "prototype/python[dev]"
 
-On Windows, activate with .venv\Scripts\activate.
+On Windows, activate with .venv\\Scripts\\activate.
 
 ## Quick start
 
@@ -21,7 +21,7 @@ On Windows, activate with .venv\Scripts\activate.
     ldu entity show urn:ldu:entity:my-workshop:<generated-uuid>
     ldu entity export urn:ldu:entity:my-workshop:<generated-uuid> --out ./volt.ldu.json
 
-The workspace is created in the current directory under .ldu/. Owner private key material stays there and is not included in exports. Back it up securely.
+The workspace is created in the current directory under .ldu/. The owner Ed25519 private key is encrypted at rest using a passphrase supplied interactively or through LDU_OWNER_KEY_PASSWORD. Do not put a real passphrase in shell history, source control or shared CI configuration. The CI workflow uses a disposable test-only passphrase.
 
 ## Import trust boundary
 Exported bundles contain only a public entity descriptor and a SHA-256 integrity digest. They are explicitly marked unsigned and untrusted. The digest detects accidental/tampered content but is not a signature and does not prove who created the descriptor. Import does not import private keys, memory, skills or executable code.
