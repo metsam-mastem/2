@@ -3,13 +3,13 @@
 This backlog is ordered by dependency, not excitement. Every item needs an issue, acceptance tests and a traceability link.
 
 ## P0 — Contract and local identity
-- [ ] Validate every schema and fixture in CI.
-- [ ] Add negative fixtures for invitation, task and result contracts.
-- [ ] Decide peer-key and owner-key custody ADR.
+- [x] Validate published schemas and fixtures in CI.
 - [x] Implement local entity create/list/inspect/export/import prototype with stable entity ID.
-- [x] Generate local Ed25519 owner key encrypted at rest for the reference prototype.
-- [ ] Add manifest signatures and verified owner-key binding.
-- [ ] Implement append-only local audit records with hash chaining.
+- [x] Generate local Ed25519 owner key encrypted at rest.
+- [x] Sign local manifest bytes with a detached Ed25519 signature and verify integrity.
+- [ ] Add cross-device public-key trust and signed portable bundles.
+- [ ] Implement append-only signed audit records with hash chaining.
+- [ ] Add key rotation and owner recovery workflow.
 
 ## P1 — Local node and realm
 - [ ] Spike Rust and TypeScript libp2p implementations; record benchmarks and platform matrix.
@@ -21,7 +21,7 @@ This backlog is ordered by dependency, not excitement. Every item needs an issue
 - [ ] Implement task timeout, quotas, cancellation and idempotency.
 
 ## P2 — Developer experience
-- [x] CLI bootstrap: doctor, init, entity inspect/list/export/import (Python reference prototype).
+- [x] CLI bootstrap: doctor, init, entity inspect/list/export/import/sign/verify (Python reference prototype).
 - [ ] Realm commands and local status dashboard.
 - [ ] Explain/trace view for policy decisions and task provenance.
 - [ ] Entity and skill bundle export/import with signatures.

@@ -39,5 +39,8 @@ jobs:
           tmpdir=$(mktemp -d)
           cd "$tmpdir"
           ldu init --name "CI Workshop"
-          ldu entity create --name "CI Companion" --capability text.transform
+          entity_json=$(ldu entity create --name "CI Companion" --capability text.transform)
+          entity_id=$(printf '%s' "$entity_json" | python -c 'import json,sys; print(json.load(sys.stdin)["entity_id"])')
           ldu entity list
+          ldu entity sign "$entity_id"
+          ldu entity verify "$entity_id"

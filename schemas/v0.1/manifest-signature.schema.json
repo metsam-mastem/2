@@ -1,0 +1,5 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://ldu.dev/schemas/v0.1/manifest-signature.schema.json","title":"LDU Detached Manifest Signature v0.1","type":"object","additionalProperties":false,
+ "required":["spec","entity_id","signer_key_id","manifest_sha256","signature_b64","signed_bytes"],
+ "properties":{"spec":{"const":"ldu.manifest-signature/v0.1"},"entity_id":{"type":"string","maxLength":200},"signer_key_id":{"type":"string","pattern":"^key:ed25519:[a-f0-9]{24}$"},"manifest_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"signature_b64":{"type":"string","pattern":"^[A-Za-z0-9+/]{86}==$"},"signed_bytes":{"const":"exact-manifest-file-bytes"}}
+}
