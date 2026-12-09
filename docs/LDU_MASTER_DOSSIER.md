@@ -285,3 +285,9 @@ This is deliberately a local prototype profile. It does not yet establish cross-
 Entity lifecycle operations now append JSONL audit events with monotonically increasing sequence numbers, previous-event hashes and per-event SHA-256 hashes. The owner can sign a checkpoint of the current chain head using the workspace Ed25519 key. Verification checks the full chain and the checkpoint signature, and reports whether the signed checkpoint covers the latest event.
 
 The audit log is local and avoids private memory, prompts and credentials. A hash chain alone cannot stop an attacker who can rewrite the entire local file; a preserved owner-signed checkpoint anchors a specific prefix. External trust anchors, remote replication, immutable timestamping and key rotation remain future work.
+
+
+## J. Native LAN networking direction
+A source-backed spike now recommends a Rust native node as the leading prototype candidate, while retaining Python Seed for local identity/product contracts and browser UI as a local client. Initial transport profile: Tokio, TCP, Noise, Yamux, mDNS, Identify, Ping and Request-Response. QUIC is an optional benchmark. The Rust version must be a released pinned crate with Cargo.lock; do not use master versions without release validation.
+
+Browser transport constraints, mobile local-network permissions, and global NAT traversal are treated as separate problems. The first network deliverable is a headless two-computer LAN node with persistent peer identity, authenticated encrypted connection, mDNS discovery and bounded resource controls. Realm admission and task execution follow only after the transport spike passes.
