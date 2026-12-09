@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from ldu_seed.audit import AuditError, sign_audit_checkpoint, verify_audit
 from ldu_seed.entities import create_entity, export_entity, find_entity, import_entity
 from ldu_seed.identity import create_owner_key
 from ldu_seed.signing import SignatureError, sign_entity, verify_entity
@@ -87,3 +88,36 @@ def test_signature_refuses_non_owner_manifest(tmp_path, monkeypatch):
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(SignatureError, match="does not match"):
         sign_entity(entity["entity_id"], "unit-test-passphrase-123")
+
+
+def test_audit_chain_and_signed_checkpoint(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    setup_workspace(tmp_path)
+    entity = create_entity("Audited Volt")
+    state = verify_audit()
+    assert state["valid"] is True
+    assert state["event_count"] == 1
+    sign_audit_checkpoint("unit-test-passphrase-123")
+    state = verify_audit(require_signed_checkpoint=True)
+    assert state["signed_checkpoint"] is True
+    assert state["checkpoint_covers_latest"] is True
+
+    from ldu_seed.audit import append_event
+    append_event("entity.verified", "succeeded", entity["entity_id"])
+    state = verify_audit()
+    assert state["signed_checkpoint"] is True
+    assert state["checkpoint_covers_latest"] is False
+    sign_audit_checkpoint("unit-test-passphrase-123")
+    assert verify_audit(require_signed_checkpoint=True)["checkpoint_covers_latest"] is True
+
+
+def test_audit_chain_tamper_rejected(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    setup_workspace(tmp_path)
+    create_entity("Audit Tamper")
+    log_path = tmp_path / ".ldu" / "audit" / "events.jsonl"
+    event = json.loads(log_path.read_text().splitlines()[0])
+    event["subject_ref"] = "urn:ldu:entity:tampered"
+    log_path.write_text(json.dumps(event) + "\\n", encoding="utf-8")
+    with pytest.raises(AuditError, match="hash mismatch"):
+        verify_audit()
