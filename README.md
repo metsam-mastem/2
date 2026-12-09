@@ -18,7 +18,7 @@ A local-first, peer-to-peer ecosystem of portable intelligent entities with soft
 - [Documentation index](docs/README.md)
 
 ## Machine-readable contracts
-Eleven JSON Schema contracts live in schemas/v0.1 and eleven fixtures in examples/v0.1. Run npm install followed by npm run validate:contracts. GitHub Actions validates contracts on pull requests and pushes to main.
+Eleven JSON Schema contracts and eleven fixtures live in schemas/v0.1 and examples/v0.1. Run npm install followed by npm run validate:contracts. GitHub Actions validates contracts on pull requests and pushes to main.
 
 ## Try the local prototype
 
@@ -34,10 +34,10 @@ Eleven JSON Schema contracts live in schemas/v0.1 and eleven fixtures in example
     ldu audit sign
     ldu audit verify
 
-The Python Seed prototype is experimental and local-only. It supports detached manifest signatures and a signed audit chain, but not networking, task execution or hardware control.
+The Python Seed prototype is experimental and local-only. It supports local entity identity, detached signatures and signed audit checkpoints, but not networking, task execution or hardware control.
 
 ## Current status
-**Contract and local-bootstrap prototype.** The repository contains machine-readable contracts, a validator, CI, and a Python reference CLI for local entity identity, signatures and audit. It does not yet contain a working peer runtime, LAN discovery, firmware, custom PCB or verified physical hardware.
+**Contract and local-bootstrap prototype.** The repository contains machine-readable contracts, a validator, CI and a Python reference CLI for local entity identity, signatures and audit. It does not yet contain a working peer runtime, LAN discovery, firmware, custom PCB or verified physical hardware.
 
 ## Principles
 Local-first, hardware-native, capability-secured, adapter-based and evidence-driven. Related repositories are mapped for future adapter integration; no external source code was copied into this baseline.
