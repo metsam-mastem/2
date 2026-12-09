@@ -5,6 +5,7 @@ import pytest
 
 from ldu_seed.entities import create_entity, export_entity, import_entity
 from ldu_seed.identity import create_owner_key
+from ldu_seed.signing import SignatureError, sign_entity, verify_entity
 from ldu_seed.workspace import init_workspace, load_config
 
 
@@ -59,3 +60,30 @@ def test_owner_key_not_overwritten(tmp_path):
     root = setup_workspace(tmp_path)
     with pytest.raises(FileExistsError, match="never implicit"):
         create_owner_key(root / "keys", "unit-test-passphrase-123")
+
+
+def test_manifest_signature_and_tamper_detection(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    setup_workspace(tmp_path)
+    entity = create_entity("Signed Volt")
+    sign_entity(entity["entity_id"], "unit-test-passphrase-123")
+    assert verify_entity(entity["entity_id"]) is True
+
+    _, manifest_path = __import__("ldu_seed.entities", fromlist=["find_entity"]).find_entity(entity["entity_id"])
+    manifest = json.loads(manifest_path.read_text())
+    manifest["display_name"] = "Changed after signing"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(SignatureError, match="digest mismatch"):
+        verify_entity(entity["entity_id"])
+
+
+def test_signature_refuses_non_owner_manifest(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    setup_workspace(tmp_path)
+    entity = create_entity("Foreign Owner")
+    _, manifest_path = __import__("ldu_seed.entities", fromlist=["find_entity"]).find_entity(entity["entity_id"])
+    manifest = json.loads(manifest_path.read_text())
+    manifest["owner_key_id"] = "key:ed25519:000000000000000000000000"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(SignatureError, match="does not match"):
+        sign_entity(entity["entity_id"], "unit-test-passphrase-123")
