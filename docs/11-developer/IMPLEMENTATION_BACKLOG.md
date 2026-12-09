@@ -6,7 +6,9 @@ This backlog is ordered by dependency, not excitement. Every item needs an issue
 - [ ] Validate every schema and fixture in CI.
 - [ ] Add negative fixtures for invitation, task and result contracts.
 - [ ] Decide peer-key and owner-key custody ADR.
-- [x] Implement local entity create/list/inspect/export/import prototype with stable entity ID.\n- [x] Generate local Ed25519 owner key encrypted at rest for the reference prototype.\n- [ ] Add manifest signatures and verified owner-key binding.
+- [x] Implement local entity create/list/inspect/export/import prototype with stable entity ID.
+- [x] Generate local Ed25519 owner key encrypted at rest for the reference prototype.
+- [ ] Add manifest signatures and verified owner-key binding.
 - [ ] Implement append-only local audit records with hash chaining.
 
 ## P1 — Local node and realm
