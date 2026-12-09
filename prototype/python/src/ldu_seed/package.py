@@ -34,14 +34,14 @@ def _load_manifest(path: Path) -> dict[str, Any]:
     return manifest
 
 
-def _safe_archive_path(value: str) -> str:
+def _safe_archive_path(value: str, allow_manifest: bool = False) -> str:
     if not isinstance(value, str) or not value or "\\" in value:
         raise PackageError("Archive paths must be non-empty POSIX relative paths.")
     path = PurePosixPath(value)
     if path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
         raise PackageError(f"Unsafe archive path: {value}")
     normalized = path.as_posix()
-    if normalized != value or normalized == PACKAGE_MANIFEST:
+    if normalized != value or (normalized == PACKAGE_MANIFEST and not allow_manifest):
         raise PackageError(f"Non-canonical or reserved archive path: {value}")
     return normalized
 
@@ -116,7 +116,7 @@ def _read_archive(path: Path) -> tuple[dict[str, Any], dict[str, bytes]]:
             raise PackageError("Archive entry count is outside allowed limits.")
         names: set[str] = set()
         for info in infos:
-            name = _safe_archive_path(info.filename)
+            name = _safe_archive_path(info.filename, allow_manifest=True)
             if name in names:
                 raise PackageError(f"Duplicate archive entry: {name}")
             names.add(name)
