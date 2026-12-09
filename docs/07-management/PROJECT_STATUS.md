@@ -1,38 +1,37 @@
-# Project Status — Local Identity & Signature Prototype
+# Project Status — Local Identity, Signatures & Audit
 
 **Date:** 2026-12-09  
 **Phase:** 2 — single-device reference runtime  
 **Repository:** metsam-mastem/2  
-**Status:** local entity bootstrap merged; detached signature work in progress.
+**Status:** local identity, signing and audit prototype increment in development.
 
-## Completed
-- Phase 0 documentation foundation merged.
-- Nine v0.1 contracts and fixtures validated in GitHub Actions.
-- Node/Ajv contract validator and CI workflow.
-- Python Seed CLI for workspace init, encrypted Ed25519 owner key, entity create/list/show, public descriptor export/import.
-- Python unit tests and CLI smoke test passed in GitHub Actions.
-- Export bundles are explicitly unsigned/untrusted; only public descriptors are exported.
+## Completed and merged
+- Project charter, manifesto, product, architecture, management and research documentation.
+- Eleven JSON Schema contracts and eleven reference fixtures.
+- Node/Ajv contract validation in GitHub Actions.
+- Python Seed local workspace, encrypted Ed25519 owner key, entity create/list/show, descriptor export/import.
+- Detached Ed25519 entity manifest signature and local verify command.
+- Python unit tests and CLI smoke test for entity create/sign/verify passed on merged baseline.
 
 ## Current increment
-- Detached Ed25519 manifest signature sidecar.
-- Owner-key and entity-owner binding checks.
-- Verification detects changed manifest bytes.
-- Signature schema and placeholder schema fixture.
-- Negative tests for tampering and owner mismatch.
+- Append-only JSONL audit event chain with sequence and previous-event hash.
+- Automatic lifecycle events for entity create/import/export/sign.
+- Owner-signed audit checkpoint and verification of chain/checkpoint.
+- CLI audit list/sign/verify.
+- Contract fixtures and tests for audit event and checkpoint.
 
 ## Not yet implemented
-- Cross-device trust store, key rotation and signed portable bundles.
-- Append-only signed audit log.
-- Peer runtime, LAN discovery, realm admission, authorization enforcement and task execution.
+- External trust store, key rotation and signed portable descriptor bundles.
+- Remote peer runtime, LAN discovery, realm admission, authorization enforcement and task execution.
 - Device simulator, firmware, PCB, hardware bench test or independent security review.
-- Production runtime language selection.
+- Production runtime language decision.
 
 ## Next actions
-1. Pass Python and contract CI for detached signature increment.
-2. Add signed append-only local audit log.
-3. Add public-key export and explicit trust-on-first-use/import flow.
-4. Benchmark Rust and TypeScript libp2p bindings.
-5. Implement two-peer LAN room with bounded deterministic task.
+1. Pass CI for audit chain and checkpoint increment.
+2. Add public-key trust exchange and signed portable entity bundles.
+3. Benchmark Rust and TypeScript libp2p bindings.
+4. Implement two-peer LAN room with admission, grant and bounded deterministic task.
+5. Build simulator/hardware adapter with identical capability contract.
 
 ## Evidence
-Latest merged baseline: Python tests and CLI smoke test PASS. Signature increment: pending CI until merged. Hardware/network behavior remains NOT RUN.
+Merged baseline entity-signing tests and CLI smoke test: PASS. Audit increment: pending CI. Network and hardware behavior: NOT RUN.
