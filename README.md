@@ -9,23 +9,30 @@ A local-first, peer-to-peer ecosystem of portable intelligent entities with soft
 ## Start here
 - [Master project dossier](docs/LDU_MASTER_DOSSIER.md)
 - [Project charter](docs/00-project/CHARTER.md)
-- [Manifesto](docs/00-project/MANIFESTO.md)
 - [System architecture](docs/03-architecture/SYSTEM_ARCHITECTURE.md)
 - [Protocol profile](docs/03-architecture/PROTOCOL_PROFILE_V0.1.md)
 - [MVP vertical slice](docs/06-delivery/MVP_VERTICAL_SLICE.md)
 - [Developer workflow](docs/11-developer/DEVELOPER_WORKFLOW.md)
+- [Python Seed prototype](prototype/python/README.md)
 - [Implementation backlog](docs/11-developer/IMPLEMENTATION_BACKLOG.md)
 - [Documentation index](docs/README.md)
-- [Conversation origin archive](archive/CHAT-ORIGIN.md)
 
 ## Machine-readable contracts
-JSON Schema contracts live in schemas/v0.1 and examples in examples/v0.1. Run npm install followed by npm run validate:contracts to validate the current fixtures. GitHub Actions runs the same check on pull requests and pushes to main.
+Nine JSON Schema contracts live in schemas/v0.1 and nine fixtures in examples/v0.1. Run npm install followed by npm run validate:contracts. GitHub Actions validates contracts on pull requests and pushes to main.
 
-## Product premise
-Portable intelligent entities are durable identities whose brain, memory, skills, body, runtime and network adapters can evolve independently. Users can host local realms like LAN game rooms, collaborate over authenticated peer networks and optionally connect independent realms globally.
+## Try the local prototype
+
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -e "prototype/python[dev]"
+    ldu init --name "My Workshop"
+    ldu entity create --name "Volt" --capability text.transform
+    ldu entity list
+
+The Python Seed prototype is experimental and local-only. It does not yet provide networking, task execution or hardware control.
 
 ## Current status
-**Contract/tooling foundation — pre-runtime.** This repository now contains specifications, governance artifacts, JSON Schemas, reference fixtures, a validator and a CI workflow. It does not yet contain a working peer runtime, LAN discovery, firmware, custom PCB, production service or verified LAN implementation. Check [Project Status](docs/07-management/PROJECT_STATUS.md).
+**Contract and local-bootstrap prototype.** The repository contains machine-readable contracts, fixtures, a validator, CI, and a Python reference CLI for local entity identity and descriptor export. It does not yet contain a working peer runtime, LAN discovery, firmware, custom PCB or verified physical hardware.
 
 ## Principles
 Local-first, hardware-native, capability-secured, adapter-based and evidence-driven. Related repositories are mapped for future adapter integration; no external source code was copied into this baseline.

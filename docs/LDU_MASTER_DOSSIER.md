@@ -267,3 +267,9 @@ A Node-based contract validator and GitHub Actions workflow have been added. Run
 
 ## F. Current implementation truth
 The repository now has schemas, fixtures, validation tooling and CI configuration. It still does not have a running entity runtime, peer networking, LAN room, firmware or custom hardware. CI and schema tests are pending observation on GitHub Actions. The next build target is local entity create/load/export, then the two-peer LAN vertical slice.
+
+
+## G. Local entity bootstrap reference prototype
+An isolated Python Seed CLI now exercises the first single-device lifecycle: initialize a workspace, generate a locally encrypted Ed25519 owner key, create a schema-validated entity descriptor, list/inspect it, and export/import an unsigned public descriptor bundle with SHA-256 integrity checking. It deliberately does not claim authenticity for an unsigned bundle. The prototype is not the production runtime language decision and has no networking, task execution, model inference, firmware or hardware control. See prototype/python/README.md and ADR-0009.
+
+The next implementation increment is manifest signing/verification, append-only local audit, then a measured libp2p runtime spike and the first two-device LAN room.

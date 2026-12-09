@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ldu-seed"
+version = "0.1.0"
+description = "Experimental local entity bootstrap CLI for Living Digital Universe"
+requires-python = ">=3.11"
+dependencies = [
+  "cryptography>=43.0.0",
+  "jsonschema[format]>=4.23.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0"]
+
+[project.scripts]
+ldu = "ldu_seed.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
