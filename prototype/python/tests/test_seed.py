@@ -82,7 +82,7 @@ def test_signature_refuses_non_owner_manifest(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     setup_workspace(tmp_path)
     entity = create_entity("Foreign Owner")
-    _, manifest_path = __import__("ldu_seed.entities", fromlist=["find_entity"]).find_entity(entity["entity_id"])
+    _, manifest_path = find_entity(entity["entity_id"])
     manifest = json.loads(manifest_path.read_text())
     manifest["owner_key_id"] = "key:ed25519:000000000000000000000000"
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
@@ -118,6 +118,6 @@ def test_audit_chain_tamper_rejected(tmp_path, monkeypatch):
     log_path = tmp_path / ".ldu" / "audit" / "events.jsonl"
     event = json.loads(log_path.read_text().splitlines()[0])
     event["subject_ref"] = "urn:ldu:entity:tampered"
-    log_path.write_text(json.dumps(event) + "\\n", encoding="utf-8")
+    log_path.write_text(json.dumps(event) + chr(10), encoding="utf-8")
     with pytest.raises(AuditError, match="hash mismatch"):
         verify_audit()
