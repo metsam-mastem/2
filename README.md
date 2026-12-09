@@ -18,7 +18,7 @@ A local-first, peer-to-peer ecosystem of portable intelligent entities with soft
 - [Documentation index](docs/README.md)
 
 ## Machine-readable contracts
-Eleven JSON Schema contracts and eleven fixtures live in schemas/v0.1 and examples/v0.1. Run npm install followed by npm run validate:contracts. GitHub Actions validates contracts on pull requests and pushes to main.
+Twelve JSON Schema contracts and twelve fixtures live in schemas/v0.1 and examples/v0.1. Run npm install followed by npm run validate:contracts. GitHub Actions validates contracts on pull requests and pushes to main.
 
 ## Try the local prototype
 
