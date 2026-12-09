@@ -121,3 +121,49 @@ def test_audit_chain_tamper_rejected(tmp_path, monkeypatch):
     log_path.write_text(json.dumps(event) + chr(10), encoding="utf-8")
     with pytest.raises(AuditError, match="hash mismatch"):
         verify_audit()
+
+
+def test_entity_dna_package_pack_inspect_verify(tmp_path):
+    import hashlib
+    from ldu_seed.package import inspect_package, pack_package, verify_package
+
+    repo = Path(__file__).resolve().parents[3]
+    manifest_path = repo / "examples" / "v0.1" / "entity-dna-package.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    component = manifest["components"][0]
+    artifacts = tmp_path / "artifacts"
+    artifact = artifacts / component["artifact_path"]
+    artifact.parent.mkdir(parents=True)
+    data = b'{"capability":"text.transform"}\\n'
+    artifact.write_bytes(data)
+    component["size_bytes"] = len(data)
+    component["sha256"] = hashlib.sha256(data).hexdigest()
+    local_manifest = tmp_path / "package.json"
+    local_manifest.write_text(json.dumps(manifest), encoding="utf-8")
+
+    archive = tmp_path / "volt.ldudna"
+    pack_package(local_manifest, artifacts, archive)
+    assert inspect_package(archive)["installable"] is False
+    result = verify_package(archive)
+    assert result["valid"] is True
+    assert result["artifacts_verified"] == 1
+
+    tampered = tmp_path / "tampered.ldudna"
+    import zipfile
+    with zipfile.ZipFile(archive, "r") as source, zipfile.ZipFile(tampered, "w") as target:
+        for item in source.infolist():
+            content = source.read(item.filename)
+            if item.filename == component["artifact_path"]:
+                content += b"tampered"
+            target.writestr(item.filename, content)
+    from ldu_seed.package import PackageError
+    with pytest.raises(PackageError, match="integrity failure"):
+        verify_package(tampered)
+
+
+def test_entity_dna_package_rejects_traversal(tmp_path):
+    import pytest
+    from ldu_seed.package import PackageError, _safe_archive_path
+
+    with pytest.raises(PackageError, match="Unsafe archive path"):
+        _safe_archive_path("artifacts/../../escape.txt")
