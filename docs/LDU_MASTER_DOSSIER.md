@@ -308,4 +308,4 @@ This section supersedes older status sentences in the historical addenda above. 
 
 The next implementation target is intentionally narrow: a reproducible headless native node with persistent peer identity, LAN-only binding, discovery, authenticated encrypted peer session, bounded resources, and clean reconnect behavior. Only after that transport slice passes on two physical computers should task execution and Realm admission be layered on.
 
-The product's portable packaging concept is specified separately in [Entity DNA Package Specification](02-domain/ENTITY_DNA_PACKAGE_SPEC.md). That specification is a proposed package contract, not an implemented feature or a new v0.1 schema.
+The product's portable packaging concept is specified separately in [Entity DNA Package Specification](02-domain/ENTITY_DNA_PACKAGE_SPEC.md). The package model now has a first machine-readable v0.1 manifest schema and fixture; archive packaging, signing, trust verification and import remain unimplemented.
