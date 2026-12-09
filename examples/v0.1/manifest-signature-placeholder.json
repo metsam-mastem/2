@@ -1,0 +1,8 @@
+{
+  "spec": "ldu.manifest-signature/v0.1",
+  "entity_id": "urn:ldu:entity:demo:volt-001",
+  "signer_key_id": "key:ed25519:0123456789abcdef01234567",
+  "manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "signature_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+  "signed_bytes": "exact-manifest-file-bytes"
+}
