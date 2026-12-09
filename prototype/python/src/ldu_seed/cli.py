@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import json
+import os
 import platform
 import sys
 from pathlib import Path
@@ -66,13 +68,19 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.action == "init":
             root = init_workspace(args.name)
-            key_id = create_owner_key(root / "keys")
+            passphrase = os.environ.get("LDU_OWNER_KEY_PASSWORD")
+            if not passphrase:
+                passphrase = getpass.getpass("Create owner-key passphrase (min 12 chars): ")
+                confirmation = getpass.getpass("Confirm passphrase: ")
+                if passphrase != confirmation:
+                    raise ValueError("Passphrases do not match.")
+            key_id = create_owner_key(root / "keys", passphrase)
             config = load_config()
             config["owner_key_id"] = key_id
             (root / "workspace.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
             print(f"Initialized: {root}")
             print(f"Owner key ID: {key_id}")
-            print("Private key is stored locally. Back it up securely; it is not exported.")
+            print("Private key is encrypted at rest and never exported. Back it up securely.")
             return 0
         if args.action == "entity-create":
             manifest = create_entity(args.name, args.capability)
