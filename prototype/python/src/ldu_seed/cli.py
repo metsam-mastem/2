@@ -12,6 +12,7 @@ from . import __version__
 from .contracts import ContractError
 from .entities import create_entity, entity_files, export_entity, find_entity, import_entity
 from .identity import create_owner_key
+from .signing import sign_entity, verify_entity
 from .workspace import WorkspaceError, init_workspace, load_config, workspace_path
 
 
@@ -49,6 +50,14 @@ def build_parser() -> argparse.ArgumentParser:
     imp = entity_commands.add_parser("import", help="import an untrusted public descriptor")
     imp.add_argument("bundle", type=Path)
     imp.set_defaults(action="entity-import")
+
+    sign = entity_commands.add_parser("sign", help="sign a local entity manifest")
+    sign.add_argument("entity_id")
+    sign.set_defaults(action="entity-sign")
+
+    verify = entity_commands.add_parser("verify", help="verify a local entity manifest signature")
+    verify.add_argument("entity_id")
+    verify.set_defaults(action="entity-verify")
     return parser
 
 
@@ -104,6 +113,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.action == "entity-import":
             manifest = import_entity(args.bundle)
             print(f"Imported untrusted descriptor: {manifest['entity_id']}")
+            return 0
+        if args.action == "entity-sign":
+            passphrase = os.environ.get("LDU_OWNER_KEY_PASSWORD") or getpass.getpass("Owner-key passphrase: ")
+            sidecar = sign_entity(args.entity_id, passphrase)
+            print(f"Signed manifest: {sidecar}")
+            return 0
+        if args.action == "entity-verify":
+            verify_entity(args.entity_id)
+            print("Manifest signature: VALID")
             return 0
     except (WorkspaceError, ContractError, FileNotFoundError, FileExistsError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
