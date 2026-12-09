@@ -63,7 +63,7 @@ The Python Seed is not the network runtime. A successful CI run is not evidence 
 
 Deliver a headless native node that (1) creates and persists a peer identity, (2) binds only to an explicitly selected LAN interface, (3) discovers peers on a supported subnet with manual-address fallback, (4) authenticates and encrypts the session, (5) enforces connection/stream/queue/payload/time limits, and (6) reports clean disconnect/reconnect. Validate on two physical computers before declaring LAN transport PASS.
 
-Entity DNA packaging is currently a design specification only; it must not be reported as shipped or interoperable until a package schema, signer/verifier, compatibility checks and round-trip tests exist.
+Entity DNA now has a first machine-readable v0.1 package-manifest schema and fixture. It is not yet a portable archive or installable package: deterministic packing, package signatures, signer trust, import quarantine, compatibility execution and round-trip tests remain unimplemented.
 
 
 ## Entity DNA package contract increment — 2026-12-10
