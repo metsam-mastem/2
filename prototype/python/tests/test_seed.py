@@ -10,7 +10,7 @@ from ldu_seed.workspace import init_workspace, load_config
 
 def setup_workspace(path: Path, name: str = "Test Lab") -> Path:
     root = init_workspace(name, path)
-    key_id = create_owner_key(root / "keys")
+    key_id = create_owner_key(root / "keys", "unit-test-passphrase-123")
     config = load_config(path)
     config["owner_key_id"] = key_id
     (root / "workspace.json").write_text(json.dumps(config), encoding="utf-8")
@@ -57,4 +57,4 @@ def test_tampered_export_rejected(tmp_path, monkeypatch):
 def test_owner_key_not_overwritten(tmp_path):
     root = setup_workspace(tmp_path)
     with pytest.raises(FileExistsError, match="never implicit"):
-        create_owner_key(root / "keys")
+        create_owner_key(root / "keys", "unit-test-passphrase-123")
