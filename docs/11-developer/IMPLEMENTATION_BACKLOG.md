@@ -52,7 +52,8 @@ Custom silicon, arbitrary remote code execution, public relay, marketplace payme
 - [ ] Define export profiles: public identity, selected skills/models/bodies, and explicitly opted-in encrypted memory.
 - [ ] Define compatibility checks for runtime, OS/architecture, device firmware and capability versions.
 - [ ] Define safe install staging, permission diff, migration preview and rollback.
-- [x] Add the initial package fixture and schema-level security regression checks (recipient requirement, no permission grants, path traversal, public-shell memory exclusion).\n- [ ] Add archive-level tamper tests, missing-dependency tests and round-trip import/export tests.
+- [x] Add the initial package fixture and schema-level security regression checks (recipient requirement, no permission grants, path traversal, public-shell memory exclusion).
+- [ ] Add archive-level tamper tests, missing-dependency tests and round-trip import/export tests.
 - [ ] Ensure package import never executes arbitrary code or silently imports private memory.
 
 ## P1 — LAN node implementation gate
