@@ -84,7 +84,7 @@
           },
           "artifact_path": {
             "type": "string",
-            "pattern": "^artifacts/(?!.*(?:^|/)\\\\.\\\\.?(/|$))[A-Za-z0-9._/-]+$",
+            "pattern": "^artifacts/(?!.*(?:^|/)\\.\\.?(/|$))[A-Za-z0-9._/-]+$",
             "maxLength": 512
           },
           "sha256": {
