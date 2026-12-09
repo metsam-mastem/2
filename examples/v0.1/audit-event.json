@@ -1,1 +1,14 @@
-{"spec":"ldu.audit/v0.1","event_id":"event:demo:000000000001","occurred_at":"2026-12-09T12:00:01Z","actor_peer_id":"12D3KooWHostExamplePeer","event_type":"task.completed","outcome":"succeeded","subject_ref":"task:demo:000000000001","sequence":1,"details":{"capability_id":"text.transform"}}
+{
+  "spec": "ldu.audit/v0.1",
+  "event_id": "event:demo:000000000001",
+  "occurred_at": "2026-12-09T12:00:01Z",
+  "actor_id": "key:ed25519:0123456789abcdef01234567",
+  "event_type": "entity.created",
+  "outcome": "succeeded",
+  "subject_ref": "urn:ldu:entity:demo:volt-001",
+  "sequence": 1,
+  "event_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "details": {
+    "display_name": "Volt"
+  }
+}
