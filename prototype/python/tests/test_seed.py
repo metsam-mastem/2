@@ -14,6 +14,7 @@ def setup_workspace(path: Path, name: str = "Test Lab") -> Path:
     config = load_config(path)
     config["owner_key_id"] = key_id
     (root / "workspace.json").write_text(json.dumps(config), encoding="utf-8")
+    assert (root / "keys" / "owner-ed25519.pem").read_bytes().startswith(b"-----BEGIN ENCRYPTED PRIVATE KEY-----")
     return root
 
 
