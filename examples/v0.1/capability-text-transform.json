@@ -1,0 +1,5 @@
+{
+ "spec":"ldu.capability/v0.1","capability_id":"text.transform","version":"0.1.0","provider_entity_id":"urn:ldu:entity:demo:volt-001","operation":"uppercase","description":"Deterministic uppercase transform for the first LAN vertical slice.",
+ "input_schema":{"type":"object","schema_ref":"inline://text-transform/input-v1"},"output_schema":{"type":"object","schema_ref":"inline://text-transform/output-v1"},"permissions":["task.execute"],
+ "limits":{"timeout_ms":1000,"max_input_bytes":4096,"max_output_bytes":4096,"memory_mb":16},"execution":{"mode":"deterministic","network":"none","filesystem":"none"}
+}
