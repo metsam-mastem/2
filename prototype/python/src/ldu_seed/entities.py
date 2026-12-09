@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .audit import append_event
 from .contracts import validate_entity
 from .workspace import load_config, workspace_path
 
@@ -40,6 +41,7 @@ def create_entity(name: str, capabilities: list[str] | None = None, cwd: Path | 
     validate_entity(manifest)
     target = workspace_path(cwd) / "entities" / f"{entity_uuid}.json"
     target.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    append_event("entity.created", "succeeded", manifest["entity_id"], {"display_name": name}, cwd)
     return manifest
 
 
@@ -63,6 +65,7 @@ def export_entity(entity_id: str, output: Path, cwd: Path | None = None) -> Path
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(bundle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    append_event("entity.exported", "succeeded", entity_id, {"bundle": output.name}, cwd)
     return output
 
 
@@ -83,4 +86,5 @@ def import_entity(source: Path, cwd: Path | None = None) -> dict[str, Any]:
     if target.exists():
         raise FileExistsError(f"Imported descriptor already exists: {target}")
     target.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    append_event("entity.imported", "succeeded", manifest["entity_id"], {}, cwd)
     return manifest
