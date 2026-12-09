@@ -29,7 +29,7 @@ Nine JSON Schema contracts live in schemas/v0.1 and nine fixtures in examples/v0
     ldu entity create --name "Volt" --capability text.transform
     ldu entity list
 
-The Python Seed prototype is experimental and local-only. It supports detached manifest signatures but does not yet provide networking, task execution or hardware control.
+The Python Seed prototype is experimental and local-only. It supports detached manifest signatures and a signed audit chain, but not networking, task execution or hardware control.
 
 ## Current status
 **Contract and local-bootstrap prototype.** The repository contains machine-readable contracts, fixtures, a validator, CI, and a Python reference CLI for local entity identity and descriptor export. It does not yet contain a working peer runtime, LAN discovery, firmware, custom PCB or verified physical hardware.
