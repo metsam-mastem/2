@@ -67,6 +67,7 @@ def export_entity(entity_id: str, output: Path, cwd: Path | None = None) -> Path
 
 
 def import_entity(source: Path, cwd: Path | None = None) -> dict[str, Any]:
+    load_config(cwd)
     bundle = json.loads(source.read_text(encoding="utf-8"))
     if bundle.get("bundle_spec") != "ldu.public-entity-descriptor/v0.1":
         raise ValueError("Unsupported bundle specification.")
