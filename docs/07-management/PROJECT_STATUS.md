@@ -1,30 +1,32 @@
-# Project Status — Initial Baseline
+# Project Status — Contract & Developer Tooling Increment
 
 **Date:** 2026-12-09  
-**Phase:** 0 — discovery/documentation foundation  
+**Phase:** 1 — contract prototype  
 **Repository:** metsam-mastem/2  
-**Status:** documentation baseline in progress; implementation has not started.
+**Status:** schemas, fixtures, validator and CI workflow added; runtime implementation not started.
 
-## Completed in this foundation change
-- Target repository inspected; it was empty before initialization.
-- Project charter, manifesto, vision, PRD, entity model, glossary, architecture, LAN realm, protocol outline, hardware platform, device SDK, security baseline, MVP vertical slice, deliverables, roadmap, PM plan, risk register, metrics, repository integration map, research register, ADRs, origin archive, and original SVG diagrams added.
-- Related repositories inspected at README/root level and assigned proposed integration roles.
-- No external source code copied or merged.
+## Completed
+- Phase 0 documentation foundation merged.
+- Five JSON Schema Draft 2020-12 contracts added: entity manifest, capability descriptor, realm invitation, task envelope and task result.
+- Two reference fixtures added for entity and capability.
+- Node-based contract validator added with positive fixture checks and negative security checks.
+- GitHub Actions workflow added to run contract validation on pull requests and pushes to main.
+- Developer workflow, implementation backlog, trust/identity guidance, protocol profile and contract-test strategy added.
+- Protocol ambiguity narrowed: libp2p is the preferred native peer abstraction; transport binding remains subject to implementation spike; browser UI uses a local gateway.
+- Technical research findings recorded with source links.
 
-## Not yet done
-- Full source-level and license audit of all related repositories.
-- Validate all third-party research candidates.
-- Define machine-checked JSON schemas and protocol serialization.
-- Implement runtime, CLI, UI, LAN discovery, peer auth, task executor, simulator, firmware, or PCB.
-- Run automated tests, security review, two-device LAN test, or hardware bench tests.
-- Establish commercial pricing, legal terms, or release signing.
+## Not yet verified
+- The workflow has been committed on a feature branch but has not yet run on GitHub Actions.
+- Schema/fixture validation has not yet been executed in a real runner.
+- No runtime, CLI, local node, LAN discovery, peer authentication, task executor, simulator, firmware or PCB exists yet.
+- No independent security review or hardware bench test has run.
 
-## Next 5 actions
-1. Review/approve charter and architecture baseline.
-2. Audit SSG and GTC source/license details and define adapter contracts.
-3. Define and test Entity Manifest, Capability Descriptor, Realm Invitation, Task Envelope and Task Result schemas.
-4. Implement single-device entity CLI and deterministic skill.
-5. Implement two-device LAN host/client vertical slice with security tests.
+## Next actions
+1. Observe CI result and fix any schema or validator defects.
+2. Add negative fixtures for invitation/task/result and compatibility tests.
+3. Decide and prototype a concrete libp2p binding.
+4. Implement local entity create/load/export with stable identity and append-only audit.
+5. Implement the two-peer LAN slice with admission, grants, deterministic task and revocation.
 
-## Evidence
-All product implementation and device verification: **NOT RUN**. Do not infer implementation from documentation or diagrams.
+## Evidence vocabulary
+PASS, FAIL, NOT RUN, BLOCKED, ASSUMED. A workflow that has not run is NOT RUN. Documentation and diagrams do not count as implementation evidence.
