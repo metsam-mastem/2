@@ -22,7 +22,17 @@ This is an experimental, local-only bootstrap prototype. It is not the selected 
 
 The workspace is created in the current directory under .ldu/. The owner Ed25519 private key is encrypted at rest using a passphrase supplied interactively or through LDU_OWNER_KEY_PASSWORD. Never store a real passphrase in source control or shell history.
 
-## Entity DNA packages\n\nThe experimental `ldu package pack`, `ldu package inspect` and `ldu package verify` commands create and verify a deterministic ZIP-based `.ldudna` prototype. The current packer accepts a validated package manifest plus a root directory containing the declared artifacts. It checks paths, symlinks, declared sizes and SHA-256 digests, rejects unsafe ZIP entries and does not extract files during inspection or verification. Packages are **unsigned and untrusted**; verification establishes integrity only, not signer identity, authorization or installability. No package is installed or executed.\n\nExample:\n\n    ldu package pack --manifest package.json --artifacts ./payload --out volt.ldudna\n    ldu package inspect volt.ldudna\n    ldu package verify volt.ldudna\n\n## Signatures
+## Entity DNA packages
+
+The experimental `ldu package pack`, `ldu package inspect` and `ldu package verify` commands create and verify a deterministic ZIP-based `.ldudna` prototype. The current packer accepts a validated package manifest plus a root directory containing the declared artifacts. It checks paths, symlinks, declared sizes and SHA-256 digests, rejects unsafe ZIP entries and does not extract files during inspection or verification. Packages are **unsigned and untrusted**; verification establishes integrity only, not signer identity, authorization or installability. No package is installed or executed.
+
+Example:
+
+    ldu package pack --manifest package.json --artifacts ./payload --out volt.ldudna
+    ldu package inspect volt.ldudna
+    ldu package verify volt.ldudna
+
+## Signatures
 A detached Ed25519 sidecar signs the exact bytes of the local manifest file. Any content or formatting change invalidates the signature. Verification currently trusts only the owner public key in the same workspace. This is a reference prototype, not yet the production cross-language signing profile.
 
 ## Audit and provenance
