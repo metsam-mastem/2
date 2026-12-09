@@ -13,6 +13,7 @@ from .audit import AuditError, read_events, sign_audit_checkpoint, verify_audit
 from .contracts import ContractError
 from .entities import create_entity, entity_files, export_entity, find_entity, import_entity
 from .identity import create_owner_key
+from .package import PackageError, inspect_package, pack_package, verify_package
 from .signing import sign_entity, verify_entity
 from .workspace import WorkspaceError, init_workspace, load_config, workspace_path
 
@@ -28,6 +29,20 @@ def build_parser() -> argparse.ArgumentParser:
     init = commands.add_parser("init", help="initialize a local LDU workspace")
     init.add_argument("--name", required=True)
     init.set_defaults(action="init")
+
+    package = commands.add_parser("package", help="pack, inspect and verify Entity DNA packages")
+    package_commands = package.add_subparsers(dest="package_command", required=True)
+    pack = package_commands.add_parser("pack", help="create a deterministic, unsigned Entity DNA archive")
+    pack.add_argument("--manifest", required=True, type=Path)
+    pack.add_argument("--artifacts", required=True, type=Path)
+    pack.add_argument("--out", required=True, type=Path)
+    pack.set_defaults(action="package-pack")
+    inspect = package_commands.add_parser("inspect", help="inspect package metadata without extracting")
+    inspect.add_argument("archive", type=Path)
+    inspect.set_defaults(action="package-inspect")
+    package_verify = package_commands.add_parser("verify", help="verify archive inventory and artifact digests")
+    package_verify.add_argument("archive", type=Path)
+    package_verify.set_defaults(action="package-verify")
 
     audit = commands.add_parser("audit", help="inspect and verify local audit history")
     audit_commands = audit.add_subparsers(dest="audit_command", required=True)
@@ -71,6 +86,17 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.action == "package-pack":
+            output = pack_package(args.manifest, args.artifacts, args.out)
+            print(f"Created unsigned Entity DNA package: {output}")
+            print("Integrity only; package signature and signer trust are not provided.")
+            return 0
+        if args.action == "package-inspect":
+            print(json.dumps(inspect_package(args.archive), indent=2))
+            return 0
+        if args.action == "package-verify":
+            print(json.dumps(verify_package(args.archive), indent=2))
+            return 0
         if args.action == "doctor":
             print(f"LDU Seed {__version__} | Python {platform.python_version()}")
             try:
@@ -142,7 +168,7 @@ def main(argv: list[str] | None = None) -> int:
             verify_entity(args.entity_id)
             print("Manifest signature: VALID")
             return 0
-    except (WorkspaceError, ContractError, AuditError, FileNotFoundError, FileExistsError, ValueError) as exc:
+    except (WorkspaceError, ContractError, AuditError, PackageError, FileNotFoundError, FileExistsError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
     return 1
