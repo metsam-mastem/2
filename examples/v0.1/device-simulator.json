@@ -1,0 +1,1 @@
+{"spec":"ldu.device/v0.1","device_id":"device:simulator:companion-s-001","device_class":"simulator","manufacturer":"LDU","model":"Companion S Simulator","firmware_version":"sim-0.1.0","capabilities":["text.transform"],"power_profile":{"power_source":"usb","nominal_watts":2,"peak_watts":4,"thermal_limit_c":70},"interfaces":["usb","wifi"],"conformance":"simulated"}
