@@ -27,8 +27,7 @@ const cases = [
   ["audit-event.json", "audit-event.schema.json"],
   ["evolution-record.json", "evolution-record.schema.json"],
   ["manifest-signature-placeholder.json", "manifest-signature.schema.json"],
-  ["audit-checkpoint-placeholder.json", "audit-checkpoint.schema.json"],
-  ["audit-event.json", "audit-event.schema.json"]
+  ["audit-checkpoint-placeholder.json", "audit-checkpoint.schema.json"]
 ];
 
 let failures = 0;
