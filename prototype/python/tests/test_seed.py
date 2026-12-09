@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from ldu_seed.entities import create_entity, export_entity, import_entity
+from ldu_seed.entities import create_entity, export_entity, find_entity, import_entity
 from ldu_seed.identity import create_owner_key
 from ldu_seed.signing import SignatureError, sign_entity, verify_entity
 from ldu_seed.workspace import init_workspace, load_config
@@ -69,7 +69,7 @@ def test_manifest_signature_and_tamper_detection(tmp_path, monkeypatch):
     sign_entity(entity["entity_id"], "unit-test-passphrase-123")
     assert verify_entity(entity["entity_id"]) is True
 
-    _, manifest_path = __import__("ldu_seed.entities", fromlist=["find_entity"]).find_entity(entity["entity_id"])
+    _, manifest_path = find_entity(entity["entity_id"])
     manifest = json.loads(manifest_path.read_text())
     manifest["display_name"] = "Changed after signing"
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
