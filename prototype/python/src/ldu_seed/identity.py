@@ -1,14 +1,16 @@
 from __future__ import annotations
 
-import hashlib
 import os
+import hashlib
 from pathlib import Path
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 
-def create_owner_key(keys_dir: Path) -> str:
+def create_owner_key(keys_dir: Path, passphrase: str) -> str:
+    if not passphrase or len(passphrase) < 12:
+        raise ValueError("Owner-key passphrase must contain at least 12 characters.")
     private_path = keys_dir / "owner-ed25519.pem"
     public_path = keys_dir / "owner-ed25519.pub.pem"
     if private_path.exists() or public_path.exists():
@@ -19,7 +21,7 @@ def create_owner_key(keys_dir: Path) -> str:
     private_bytes = private_key.private_bytes(
         encoding=serialization.Encoding.PEM,
         format=serialization.PrivateFormat.PKCS8,
-        encryption_algorithm=serialization.NoEncryption()
+        encryption_algorithm=serialization.BestAvailableEncryption(passphrase.encode("utf-8"))
     )
     public_bytes = public_key.public_bytes(
         encoding=serialization.Encoding.PEM,
