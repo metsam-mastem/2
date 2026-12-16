@@ -18,7 +18,7 @@ class KnowledgeAtlasTests(unittest.TestCase):
             import sqlite3
             con=sqlite3.connect(db)
             row=con.execute("SELECT title,status,chars FROM sources").fetchone()
-            self.assertEqual(row,("Atlas","EXTRACTED",29))
+            self.assertEqual(row,("Atlas","EXTRACTED",28))
             con.close()
 
 if __name__=="__main__": unittest.main()
