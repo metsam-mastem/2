@@ -84,7 +84,7 @@ def search(db_path: Path, query: str, limit: int):
     if fts:
         terms = " AND ".join('"' + t.replace('"','""') + '"' for t in query.split() if t)
         rows = db.execute("""SELECT s.source_id,s.title,s.archive,s.path,s.category,s.status,s.chars
-          FROM source_fts f JOIN sources s ON s.source_id=f.source_id
+          FROM source_fts JOIN sources s ON s.source_id=source_fts.source_id
           WHERE source_fts MATCH ? ORDER BY rank LIMIT ?""",(terms,limit)).fetchall()
     else:
         needle = "%" + query + "%"
