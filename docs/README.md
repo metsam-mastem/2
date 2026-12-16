@@ -48,3 +48,10 @@ Twelve JSON Schema contracts and twelve reference fixtures live in schemas/v0.1 
 - [Architecture decision records](09-decisions/README.md)
 - [Image and asset register](10-reference/IMAGE_AND_ASSET_REGISTER.md)
 - [Conversation origin archive](../archive/CHAT-ORIGIN.md)
+
+## CODEX — Identity, Encoding, Cryptography & Optical Systems
+- [CODEX Atlas](13-code-identity-optics/README.md)
+- [Technology taxonomy](13-code-identity-optics/TAXONOMY.md)
+- [Security architecture and threat model](13-code-identity-optics/SECURITY_ARCHITECTURE.md)
+- [Engineering implementation blueprint](13-code-identity-optics/IMPLEMENTATION_BLUEPRINT.md)
+- [Glossary, standards and source register](13-code-identity-optics/GLOSSARY_AND_SOURCES.md)
