@@ -114,6 +114,32 @@ if (packageValidator(publicMemoryPackage)) {
   console.log("PASS negative case: public-shell export excludes memory");
 }
 
+
+const knowledgeSchemaDir = path.join(root, "schemas/v0.2");
+const knowledgeExampleDir = path.join(root, "examples/v0.2");
+const knowledgeAjv = new Ajv2020({ allErrors: true, strict: false, validateFormats: true });
+addFormats(knowledgeAjv);
+const knowledgeCases = [
+  ["source-record.json", "knowledge-source.schema.json"],
+  ["knowledge-node.json", "knowledge-node.schema.json"],
+  ["knowledge-claim.json", "knowledge-claim.schema.json"],
+  ["knowledge-edge.json", "knowledge-edge.schema.json"]
+];
+for (const [, schemaName] of knowledgeCases) {
+  const schema = JSON.parse(fs.readFileSync(path.join(knowledgeSchemaDir, schemaName), "utf8"));
+  knowledgeAjv.addSchema(schema);
+}
+for (const [fixtureName, schemaName] of knowledgeCases) {
+  const fixture = JSON.parse(fs.readFileSync(path.join(knowledgeExampleDir, fixtureName), "utf8"));
+  const validate = knowledgeAjv.getSchema(JSON.parse(fs.readFileSync(path.join(knowledgeSchemaDir, schemaName), "utf8")).$id);
+  if (!validate(fixture)) {
+    failures += 1;
+    console.error("FAIL Knowledge Realm", fixtureName, validate.errors);
+  } else {
+    console.log("PASS Knowledge Realm", fixtureName);
+  }
+}
+
 if (failures > 0) {
   console.error(`Contract validation failed: ${failures} case(s)`);
   process.exit(1);

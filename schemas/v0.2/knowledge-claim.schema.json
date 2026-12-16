@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ldu.local/schemas/v0.2/knowledge-claim.schema.json",
+  "title": "LDU Atomic Knowledge Claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claim_id", "text", "claim_type", "source_ids", "status"],
+  "properties": {
+    "claim_id": {"type": "string", "pattern": "^cl_[a-f0-9]{12,64}$"},
+    "text": {"type": "string", "minLength": 1},
+    "claim_type": {"type": "string", "enum": ["DEFINITION", "REQUIREMENT", "OBSERVATION", "HYPOTHESIS", "RECOMMENDATION", "HISTORICAL_NOTE"]},
+    "source_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+    "locators": {"type": "array", "items": {"type": "object", "required": ["kind", "value"], "properties": {"kind": {"type": "string", "enum": ["PAGE", "HEADING", "LINE", "TIMECODE", "BYTE_RANGE"]}, "value": {"type": "string"}}, "additionalProperties": false}},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "status": {"type": "string", "enum": ["PROPOSED", "REVIEWED", "VERIFIED", "CONFLICTED", "REJECTED"]}
+  }
+}

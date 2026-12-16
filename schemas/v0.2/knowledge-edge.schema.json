@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ldu.local/schemas/v0.2/knowledge-edge.schema.json",
+  "title": "LDU Knowledge Graph Edge",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["edge_id", "from_id", "to_id", "relation", "status"],
+  "properties": {
+    "edge_id": {"type": "string", "pattern": "^ed_[a-f0-9]{12,64}$"},
+    "from_id": {"type": "string", "minLength": 1},
+    "to_id": {"type": "string", "minLength": 1},
+    "relation": {"type": "string", "enum": ["BROADER_THAN", "NARROWER_THAN", "RELATED_TO", "DEPENDS_ON", "IMPLEMENTS", "CONTRADICTS", "SUPERSEDES", "DERIVED_FROM", "CITES", "APPLIES_TO", "EXEMPLIFIES"]},
+    "status": {"type": "string", "enum": ["PROPOSED", "REVIEWED", "VERIFIED"]}
+  }
+}

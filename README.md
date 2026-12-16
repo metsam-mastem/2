@@ -18,7 +18,10 @@ A local-first, peer-to-peer ecosystem of portable intelligent entities with soft
 - [Documentation index](docs/README.md)
 
 ## Machine-readable contracts
-Twelve JSON Schema contracts and twelve fixtures live in schemas/v0.1 and examples/v0.1. Run npm install followed by npm run validate:contracts. GitHub Actions validates contracts on pull requests and pushes to main.
+Twelve core JSON Schema contracts and reference fixtures live in schemas/v0.1 and examples/v0.1. The Knowledge Realm adds four v0.2 contracts (source, topic node, claim and graph edge) with fixtures. Run npm install followed by npm run validate:contracts. GitHub Actions validates contracts on pull requests and pushes to main.
+
+## Knowledge Realm
+The EKTA-derived Knowledge Atlas is integrated as a local-first subsystem: [Knowledge Realm specification](docs/12-knowledge-atlas/README.md), [Knowledge Forest](docs/12-knowledge-atlas/KNOWLEDGE_FOREST.md), [six initial thematic volumes](docs/12-knowledge-atlas/books/), [provenance model](docs/12-knowledge-atlas/PROVENANCE_AND_CLAIM_MODEL.md), and [integration backlog](docs/12-knowledge-atlas/INTEGRATION_BACKLOG.md). Build a local SQLite index using [the offline CLI](tools/README-KNOWLEDGE-ATLAS.md). The raw archives and extracted corpus remain in the separate offline package; do not commit private logs or unlicensed source files.
 
 ## Try the local prototype
 

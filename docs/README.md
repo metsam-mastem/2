@@ -31,6 +31,14 @@
 ## Machine-readable artifacts
 Twelve JSON Schema contracts and twelve reference fixtures live in schemas/v0.1 and examples/v0.1. Run npm install and npm run validate:contracts. GitHub Actions runs contract checks on pull requests and pushes to main.
 
+## Knowledge Realm
+- [Knowledge Realm specification](12-knowledge-atlas/README.md)
+- [Knowledge Forest](12-knowledge-atlas/KNOWLEDGE_FOREST.md)
+- [Provenance and claim model](12-knowledge-atlas/PROVENANCE_AND_CLAIM_MODEL.md)
+- [Six thematic volumes](12-knowledge-atlas/books/)
+- [Knowledge Realm integration backlog](12-knowledge-atlas/INTEGRATION_BACKLOG.md)
+- [Offline Knowledge Atlas CLI](../tools/README-KNOWLEDGE-ATLAS.md)
+
 ## Governance and research
 - [Technical findings](08-research/TECHNICAL_FINDINGS_2026-12.md)
 - [Network stack spike](08-research/NETWORK_STACK_SPIKE_2026-12.md)

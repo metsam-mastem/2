@@ -1,0 +1,9 @@
+{
+  "node_id": "kn_ai.agents",
+  "parent_id": null,
+  "label": "AI, agents and cognition",
+  "aliases": ["Artificial intelligence", "Agent systems"],
+  "definition": "A provisional taxonomy branch for AI and agent-related source material.",
+  "source_ids": ["src_aaaaaaaaaaaa"],
+  "status": "PROPOSED"
+}

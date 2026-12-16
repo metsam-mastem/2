@@ -28,3 +28,7 @@
 Inspect full tree/dependencies; confirm license; record upstream commit and provenance; review security/maintenance; define adapter/versioned contract; add tests/attribution; preserve independent release lifecycle; merge only with a concrete need.
 
 **No external code was copied or merged in this documentation change.** This is an architectural composition proposal.
+
+## Knowledge Atlas composition addendum (2026-12-16)
+
+The EKTA Knowledge Atlas working corpus is integrated as a documentation and data subsystem under `docs/12-knowledge-atlas/` and `tools/knowledge_atlas.py`. This is not a wholesale code merge from another product. LDU retains its existing security, entity, protocol and runtime ownership. Knowledge records are imported as untrusted data with provenance; no HTML/JS is executed and no source license is presumed. Full raw archives and extracted sidecars remain in a separate offline package pending privacy, license and size review.

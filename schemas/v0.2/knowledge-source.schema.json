@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ldu.local/schemas/v0.2/knowledge-source.schema.json",
+  "title": "LDU Knowledge Source Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_id", "archive", "path", "status"],
+  "properties": {
+    "source_id": {"type": "string", "pattern": "^src_[a-f0-9]{12,64}$"},
+    "archive": {"type": "string", "enum": ["HTML", "LOGS", "MD", "OTHdoc", "PDF"]},
+    "path": {"type": "string", "minLength": 1},
+    "title": {"type": "string"},
+    "extension": {"type": "string"},
+    "bytes": {"type": "integer", "minimum": 0},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "category": {"type": "string"},
+    "status": {"type": "string", "enum": ["DISCOVERED", "HASHED", "EXTRACTED", "INDEXED", "CLASSIFIED", "REVIEWED", "BLOCKED", "NEEDS_OCR", "NEEDS_REVIEW"]},
+    "extraction_ref": {"type": "string"},
+    "license_status": {"type": "string", "enum": ["KNOWN", "UNKNOWN", "RESTRICTED", "PUBLIC_DOMAIN", "OPEN_LICENSE"]},
+    "privacy_class": {"type": "string", "enum": ["PUBLIC", "PERSONAL", "CONFIDENTIAL", "RESTRICTED", "UNKNOWN"]}
+  }
+}

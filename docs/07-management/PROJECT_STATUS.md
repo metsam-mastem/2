@@ -69,3 +69,26 @@ Entity DNA now has a first machine-readable v0.1 package-manifest schema and fix
 ## Entity DNA package contract increment — 2026-12-10
 
 A first machine-readable Entity DNA package-manifest contract and reference fixture have been added to the validation suite. The contract is deliberately metadata-only: it describes components, artifact digests, dependencies, platform compatibility and permission requirements. It does not grant permissions, execute package content, install artifacts or export private memory by default. The schema's conditional memory-export rule requires recipient identities when encrypted selected scopes are requested. This is a package-manifest contract only; deterministic archive packing, package signatures, signer trust, import quarantine and migration remain unimplemented.
+
+
+---
+
+## Development Addendum v0.3 — Knowledge Realm integration (2026-12-16)
+
+A separate feature branch, `feat/knowledge-atlas-integration`, introduces the first Knowledge Realm increment. This is an additive subsystem; LDU's entity identity, capability security, realm protocol, Python Seed and network roadmap remain authoritative and unchanged.
+
+### Added on this branch
+- Knowledge Realm architecture, source/claim provenance model and provisional 10-branch forest.
+- Six initial thematic editorial volumes transferred from the EKTA Knowledge Atlas working repository.
+- Four JSON Schema contracts and fixtures for source records, forest nodes, atomic claims and graph edges.
+- Offline-first Python/SQLite reference CLI for source indexing, search, topic tree and corpus statistics.
+- Separate GitHub Actions workflow for Python compilation and unit tests.
+- Root README and documentation navigation updated.
+
+### Corpus evidence
+The source inventory records 683 archive members: 78 HTML, 288 LOGS, 182 Markdown, 40 OTHdoc and 95 PDF. The manifest's provisional classification is led by software engineering (409), AI/agents (132), general/review (46), knowledge/memory (32), brand/art/media (30), organization/workflow (21), hardware/Android (8), fabrication (4) and learning/research (1).
+
+The offline package contains extracted text sidecars for HTML, Markdown, PDF and OTHdoc. Twenty PDFs have little or no extractable text and require OCR/visual review. The 288 logs are inventoried but not fully parsed or correlated. Automated topic labels are provisional.
+
+### Status boundary
+This increment does not implement a Knowledge Realm UI, network sharing, OCR, semantic deduplication, automatic fact verification, or signed knowledge capsules. The local indexer is a reference tool and is not yet connected to LDU capability grants or audit events. The branch must pass CI and review before merge.
