@@ -91,4 +91,14 @@ The source inventory records 683 archive members: 78 HTML, 288 LOGS, 182 Markdow
 The offline package contains extracted text sidecars for HTML, Markdown, PDF and OTHdoc. Twenty PDFs have little or no extractable text and require OCR/visual review. The 288 logs are inventoried but not fully parsed or correlated. Automated topic labels are provisional.
 
 ### Status boundary
-This increment does not implement a Knowledge Realm UI, network sharing, OCR, semantic deduplication, automatic fact verification, or signed knowledge capsules. The local indexer is a reference tool and is not yet connected to LDU capability grants or audit events. The branch must pass CI and review before merge.
+This increment does not implement a Knowledge Realm UI, network sharing, OCR, semantic deduplication, automatic fact verification, or signed knowledge capsules. The local indexer is a reference tool and is not yet connected to LDU capability grants or audit events. This increment was merged through PR #17 after the contract validation, Knowledge Atlas test workflow and existing Python Seed test workflow all passed.
+
+
+## Verification Addendum v0.3.1 — merged and tested (2026-12-16)
+
+- Pull request [#17](https://github.com/metsam-mastem/2/pull/17) was squash-merged into `main`.
+- Merge commit: `1d0f6aa597d9b42b133e4a5fb0c5206c6858827c`.
+- GitHub Actions: `validate` PASS, `atlas-tests` PASS, `test` PASS.
+- The full local corpus build indexed 683 source records, including 393 non-empty extracted text bodies. A SQLite FTS5 search smoke test returned three ACNF-related source records.
+- Seven duplicate SHA-256 groups (18 source records) were found. Source identity is path-scoped so duplicate content does not collapse separate provenance records.
+- The generated SQLite index is a local artifact and is not committed to Git. Raw archives and extracted source files remain in the offline package.
