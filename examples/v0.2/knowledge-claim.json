@@ -1,0 +1,9 @@
+{
+  "claim_id": "cl_bbbbbbbbbbbb",
+  "text": "The cited source describes a typed directed acyclic workflow model.",
+  "claim_type": "OBSERVATION",
+  "source_ids": ["src_aaaaaaaaaaaa"],
+  "locators": [{"kind": "HEADING", "value": "Workflow composition"}],
+  "confidence": 0.75,
+  "status": "PROPOSED"
+}
