@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ldu.local/schemas/v0.2/knowledge-node.schema.json",
+  "title": "LDU Knowledge Forest Node",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["node_id", "label", "status"],
+  "properties": {
+    "node_id": {"type": "string", "pattern": "^kn_[a-z0-9][a-z0-9._-]{1,100}$"},
+    "parent_id": {"type": ["string", "null"]},
+    "label": {"type": "string", "minLength": 1},
+    "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "definition": {"type": "string"},
+    "source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "status": {"type": "string", "enum": ["PROPOSED", "REVIEWED", "PUBLISHED", "DEPRECATED"]}
+  }
+}
