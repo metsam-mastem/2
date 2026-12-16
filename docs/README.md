@@ -37,6 +37,8 @@ Twelve JSON Schema contracts and twelve reference fixtures live in schemas/v0.1 
 - [Provenance and claim model](12-knowledge-atlas/PROVENANCE_AND_CLAIM_MODEL.md)
 - [Six thematic volumes](12-knowledge-atlas/books/)
 - [Knowledge Realm integration backlog](12-knowledge-atlas/INTEGRATION_BACKLOG.md)
+- [Full-corpus indexing run and duplicate findings](12-knowledge-atlas/INDEXING_RUN_2026-12-16.md)
+- [Archive inventory and checksums](12-knowledge-atlas/CORPUS_INVENTORY.md)
 - [Offline Knowledge Atlas CLI](../tools/README-KNOWLEDGE-ATLAS.md)
 
 ## Governance and research
