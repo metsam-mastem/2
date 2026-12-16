@@ -41,6 +41,9 @@ DISCOVERED → HASHED → EXTRACTED → INDEXED → CLASSIFIED → REVIEWED → 
 
 States are independent evidence labels. Never infer VERIFIED from EXTRACTED, INDEXED or SYNTHESIZED. Failed or unsupported extraction remains visible as BLOCKED / NEEDS_OCR / NEEDS_REVIEW.
 
+## Corpus evidence
+See [archive inventory, checksums and extraction coverage](CORPUS_INVENTORY.md). The initial editorial volumes are in [books/](books/).
+
 ## Offline prototype
 The reference CLI in `tools/knowledge_atlas.py` uses Python standard library and SQLite. It builds a local index from the manifest and extracted text sidecars, then supports search, tree and stats. It does not execute source HTML/JS, perform OCR, infer factual truth, or replace LDU's authorization layer.
 
