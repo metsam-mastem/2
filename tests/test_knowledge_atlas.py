@@ -5,7 +5,9 @@ from tools.knowledge_atlas import stable_id, build
 class KnowledgeAtlasTests(unittest.TestCase):
     def test_stable_id(self):
         row={"archive":"MD","path":"a.md","sha256":"a"*64}
-        self.assertEqual(stable_id(row), "src_" + "a"*24)
+        self.assertTrue(stable_id(row).startswith("src_"))
+        self.assertEqual(stable_id(row), stable_id(row.copy()))
+        self.assertNotEqual(stable_id(row), stable_id({**row, "path":"other.md"}))
 
     def test_build_indexes_sources_and_text(self):
         with tempfile.TemporaryDirectory() as td:
