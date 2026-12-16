@@ -47,3 +47,6 @@ Local-first, hardware-native, capability-secured, adapter-based and evidence-dri
 
 ## License
 Not yet selected. Do not assume reuse rights until a license is added.
+
+## CODEX — Identity, Encoding, Cryptography & Optical Systems
+The CODEX knowledge and engineering realm covers AIDC, 1D/2D/3D symbologies, QR/Data Matrix, cryptography, steganography, watermarking, holography, scanners, optical inspection, anti-counterfeit design and secure offline verification. Start with [the CODEX Atlas](docs/13-code-identity-optics/README.md), [security architecture](docs/13-code-identity-optics/SECURITY_ARCHITECTURE.md) and [implementation blueprint](docs/13-code-identity-optics/IMPLEMENTATION_BLUEPRINT.md). This is an additive domain capability; existing LDU identity, authorization and audit contracts remain authoritative.
