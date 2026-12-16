@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline-first LDU Knowledge Atlas indexer. Standard library only."""
 from __future__ import annotations
-import argparse, json, re, sqlite3, sys
+import argparse, hashlib, json, re, sqlite3, sys
 from pathlib import Path
 from collections import Counter
 
@@ -16,8 +16,8 @@ CREATE INDEX IF NOT EXISTS idx_sources_archive ON sources(archive);
 """
 
 def stable_id(row):
-    digest = row.get("sha256") or (row.get("archive","") + ":" + row.get("path",""))
-    return "src_" + re.sub(r"[^a-f0-9]", "", digest.lower())[:24].ljust(24, "0")
+    digest = row.get("sha256") or hashlib.sha256((row.get("archive","") + ":" + row.get("path","")).encode("utf-8")).hexdigest()
+    return "src_" + re.sub(r"[^a-f0-9]", "", digest.lower())[:24]
 
 def resolve_text(root: Path, row: dict):
     archive = row.get("archive", "")
@@ -79,6 +79,8 @@ def build(manifest_path: Path, text_root: Path, db_path: Path):
     print(json.dumps({"sources":len(rows),"text_extracted":extracted,"database":str(db_path)},ensure_ascii=False,indent=2))
 
 def search(db_path: Path, query: str, limit: int):
+    if not query.strip():
+        raise SystemExit("Search query must not be empty")
     db = sqlite3.connect(db_path)
     fts = dict(db.execute("SELECT key,value FROM meta")).get("fts5","0") == "1"
     if fts:
