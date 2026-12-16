@@ -16,8 +16,9 @@ CREATE INDEX IF NOT EXISTS idx_sources_archive ON sources(archive);
 """
 
 def stable_id(row):
-    digest = row.get("sha256") or hashlib.sha256((row.get("archive","") + ":" + row.get("path","")).encode("utf-8")).hexdigest()
-    return "src_" + re.sub(r"[^a-f0-9]", "", digest.lower())[:24]
+    identity = row.get("archive","") + ":" + row.get("path","") + ":" + row.get("sha256","")
+    digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
+    return "src_" + digest[:24]
 
 def resolve_text(root: Path, row: dict):
     archive = row.get("archive", "")
