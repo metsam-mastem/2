@@ -1,0 +1,20 @@
+{
+  "output_dir": "ekta_output",
+  "database": "ekta_knowledge.sqlite",
+  "text_dir": "extracted_text",
+  "max_member_bytes": 104857600,
+  "max_streamed_text_bytes": 524288000,
+  "max_large_fts_bytes": 8388608,
+  "max_total_uncompressed_bytes": 2147483648,
+  "max_compression_ratio": 300.0,
+  "max_nested_depth": 0,
+  "include_hidden": true,
+  "follow_symlinks": false,
+  "extract_images": false,
+  "extract_binary_docs": false,
+  "keep_extracted_text": true,
+  "detect_duplicates": true,
+  "hash_chunk_bytes": 1048576,
+  "encoding_candidates": ["utf-8-sig", "utf-8", "cp1252", "latin-1"],
+  "log_preview_chars": 6000
+}
