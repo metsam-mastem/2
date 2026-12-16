@@ -1,0 +1,7 @@
+{
+  "edge_id": "ed_cccccccccccc",
+  "from_id": "kn.ai.agents",
+  "to_id": "src_aaaaaaaaaaaa",
+  "relation": "CITES",
+  "status": "PROPOSED"
+}
