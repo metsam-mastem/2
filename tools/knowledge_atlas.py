@@ -40,6 +40,7 @@ def connect(db_path: Path):
     db_path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(db_path)
     db.executescript(SCHEMA)
+    db.execute("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT)")
     try:
         db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS source_fts USING fts5(source_id UNINDEXED, title, path, category, body, tokenize='unicode61')")
         db.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('fts5','1')")
